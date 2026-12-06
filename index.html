@@ -85,7 +85,7 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:20px 10px}
 </style>
 </head>
 <body>
-<header><div class="lg" id="logo">🏫 KEN THPT · Luyện tập Tiếng Anh<small>Global Success 10–11–12 · Dạng bài TN THPT · HSA · QDA · BCA</small></div><div class="who" id="who"></div></header>
+<header><div class="lg" id="logo">🏫 KEN THPT · Luyện tập Tiếng Anh<small>Global Success 6–12 · Dạng bài TN THPT · HSA · QDA · BCA</small></div><div class="who" id="who"></div></header>
 <main id="app"></main>
 <footer>Created by Nguyen Hai Viet – Lecturer at School of Foreign Languages, Thai Nguyen University<br>Bài tập: Supplementary Materials &amp; Homework Sheets – Tiếng Anh 10, 11, 12 Global Success (KEN Classes) · Chuyên đề TN THPT, HSA – QDA, BCA</footer>
 <script src="shared/ken-config.js?v=20261206"></script>
@@ -142,7 +142,7 @@ function renderLogin() {
     if (!s.name || !s.sid || !s.school || !s.cls || !s.teacher) { $('#lerr').textContent = 'Em điền đủ thông tin nhé.'; return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { $('#lerr').textContent = 'Em phải nhập email (để lưu tiến trình học).'; if (f.kemail) f.kemail.focus(); return; }
     s.email = em; if (f.kstt) s.stt = +f.kstt.value || '';
-    var m = /\b(1[012])\s*[A-Za-z]/.exec(s.cls); if (m) view.tab = 'g' + m[1];
+    var m = /\b([6-9]|1[012])\s*[A-Za-z]/.exec(s.cls); if (m) view.tab = 'g' + m[1];
     student = s; LSset('kth_student', s); loadState(); updateWho(); renderHome();
   };
 }
@@ -154,7 +154,7 @@ function exKey(src, a, b) { return src + '|' + a + '|' + b; }   /* ví dụ: 10s
 function rec(k) { return S.data.ex[k] || null; }
 
 /* ===================== TRANG CHÍNH ===================== */
-var TABS = [['g10', '🔟', 'Lớp 10'], ['g11', '1️⃣1️⃣', 'Lớp 11'], ['g12', '1️⃣2️⃣', 'Lớp 12'], ['tn', '🎯', 'Dạng bài TN THPT'], ['hsa', '🏛️', 'HSA · QDA'], ['bca', '👮', 'BCA (Công an)'], ['done', '📂', 'Bài đã làm']];
+var TABS = [['g6', '6️⃣', 'Lớp 6'], ['g7', '7️⃣', 'Lớp 7'], ['g8', '8️⃣', 'Lớp 8'], ['g9', '9️⃣', 'Lớp 9'], ['g10', '🔟', 'Lớp 10'], ['g11', '1️⃣1️⃣', 'Lớp 11'], ['g12', '1️⃣2️⃣', 'Lớp 12'], ['tn', '🎯', 'Dạng bài TN THPT'], ['hsa', '🏛️', 'HSA · QDA'], ['bca', '👮', 'BCA (Công an)'], ['done', '📂', 'Bài đã làm']];
 function renderHome() {
   if (!student || !student.email) return renderLogin();
   if (!S) loadState();
@@ -162,7 +162,7 @@ function renderHome() {
   var h = '<div class="wrap"><div class="tabs" style="grid-template-columns:repeat(auto-fill,minmax(110px,1fr))">' + TABS.map(function (t) { return '<button class="tab' + (view.tab === t[0] ? ' on' : '') + '" data-t="' + t[0] + '"><span class="i">' + t[1] + '</span>' + t[2] + (t[0] === 'done' ? ' (' + Object.keys(S.data.ex).length + ')' : '') + '</button>'; }).join('') + '</div><div id="tb"></div></div>';
   app.innerHTML = h;
   $$('.tab').forEach(function (b) { b.onclick = function () { view.tab = b.dataset.t; view.u = null; view.d = null; view.th = null; view.cd = null; saveView(); renderHome(); }; });
-  if (/^g1[012]$/.test(view.tab)) { if (view.u) renderUnit(); else renderGrade(); }
+  if (/^g([6-9]|1[012])$/.test(view.tab)) { if (view.u) renderUnit(); else renderGrade(); }
   else if (view.tab === 'done') renderDone();
   else renderDangTab(view.tab);
 }
@@ -257,6 +257,19 @@ function renderTheory(g, b, u, U) {
     $('#bk').onclick = function () { renderHome(); };
     $$('.spk').forEach(function (x) { x.onclick = function () { speak(x.dataset.w); }; });
   };
+  var thc = function (TH) {
+    var h = '<div class="card"><div class="hd"><button class="btn ghost" id="bk">← Quay lại</button><h2>📚 Lý thuyết · Unit ' + u + ': ' + esc(titleCase(U.t)) + '</h2></div></div>';
+    if (!TH || !TH.length) h += '<div class="card">Unit này chưa có phần lý thuyết.</div>';
+    else h += '<div class="card gr">' + TH.map(function (x) {
+      if (x.t === 'h') return '<h3>' + esc(x.h) + '</h3>';
+      if (x.t === 'p') return '<p>' + escU(x.h) + '</p>';
+      if (x.rows.length === 1 && x.rows[0].length === 1) return '<div class="tip">' + escU(x.rows[0][0]).replace(/ \/ /g, '\n') + '</div>';
+      return '<div style="overflow:auto"><table class="voc">' + x.rows.map(function (r) { return '<tr>' + r.map(function (cc) { return '<td>' + escU(cc) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
+    }).join('') + '</div>';
+    $('#tb').innerHTML = h; window.scrollTo(0, 0);
+    $('#bk').onclick = function () { renderHome(); };
+  };
+  if (+g <= 9) { if (U.th) thc(U.th); else needUnit(g, 's', u).then(function (S2) { thc(S2.th); }, function () { thc(null); }); return; }
   if (b === 's') go(U.lf); else needUnit(g, 's', u).then(function (S2) { go(S2.lf); }, function () { go(null); });
 }
 function speak(t) { try { var u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }

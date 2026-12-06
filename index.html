@@ -87,7 +87,7 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:20px 10px}
 <body>
 <header><div class="lg" id="logo">🏫 KEN THPT · Luyện tập Tiếng Anh<small>Global Success 6–12 · Dạng bài TN THPT · HSA · QDA · BCA</small></div><div class="who" id="who"></div></header>
 <main id="app"></main>
-<footer>Created by Nguyen Hai Viet – Lecturer at School of Foreign Languages, Thai Nguyen University<br>Bài tập: Supplementary Materials &amp; Homework Sheets – Tiếng Anh 10, 11, 12 Global Success (KEN Classes) · Chuyên đề TN THPT, HSA – QDA, BCA</footer>
+<footer>Created by Nguyen Hai Viet – Lecturer at School of Foreign Languages, Thai Nguyen University<br>Bài tập: Supplementary Materials &amp; Homework Sheets – Tiếng Anh 6–12 Global Success (KEN Classes) · Chuyên đề TN THPT, HSA – QDA, BCA</footer>
 <script src="shared/ken-config.js?v=20261206"></script>
 <script src="data/gs/meta.js?v=20261206"></script>
 <script src="data/dang/meta.js?v=20261206" onerror="window.DGMETA=null"></script>
@@ -363,7 +363,7 @@ function bodyHtml(E, mode) {
   }).join('').replace(/<\/table><table>/g, '');
 }
 function qHtml(q, i) {
-  var h = '<div class="q" data-q="' + i + '"><div class="qt"><span class="qn">' + q.n + '</span>';
+  var h = '<div class="q" data-q="' + i + '"><div class="qt"><span class="qn">' + q.n + '</span>' + (q.img ? '<img src="' + q.img + '" alt="" style="max-width:100%;display:block;margin:6px 0">' : '');
   if (q.k === 'mc') {
     var long = q.o.some(function (o) { return o.length > 34; });
     h += fmtQ(q.s) + '</div><div class="opts' + (long ? '' : ' cols') + '">' + q.o.map(function (o, j) { return '<button type="button" class="opt" data-v="' + j + '"><span class="l">' + 'ABCD'[j] + '.</span><span>' + escU(o) + '</span></button>'; }).join('') + '</div>';

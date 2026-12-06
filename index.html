@@ -78,6 +78,7 @@ textarea.in{min-height:70px;resize:vertical;line-height:1.5}
 table.voc{border-collapse:collapse;width:100%;font-size:14.5px}table.voc td,table.voc th{border:1px solid #e5e7eb;padding:6px 8px;text-align:left;vertical-align:top}table.voc th{background:#f0fdfa}
 .gr p{margin:6px 0}.gr table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}.gr td{border:1px solid #d1d5db;padding:6px 8px;vertical-align:top;white-space:pre-line}
 .gr tr:first-child td{background:#f0fdfa;font-weight:700}.tip{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 12px;white-space:pre-line;font-size:14.5px;margin:6px 0}
+.hl{background:#fef08a;padding:0 2px;border-radius:3px}.xp{font-size:14px;margin-top:6px;border-radius:8px;padding:8px 10px;background:#f8fafc;border:1px solid #e2e8f0;white-space:pre-line;color:#334155}.xp b.t{color:#0f766e}
 .spk{border:0;background:#ccfbf1;border-radius:50%;width:32px;height:32px;font-size:15px;cursor:pointer}
 footer{text-align:center;font-size:12px;color:var(--mut);padding:20px 10px}
 .hd{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.hd h2{margin:0;flex:1;min-width:200px}
@@ -97,7 +98,7 @@ var app = document.getElementById('app');
 function $(s, r) { return (r || document).querySelector(s); }
 function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-function escU(s) { return esc(s).replace(/&lt;(\/?)u&gt;/g, '<$1u>'); }
+function escU(s) { return esc(s).replace(/&lt;(\/?)u&gt;/g, '<$1u>').replace(/\*\*(.+?)\*\*/g, '<b class="hl">$1</b>'); }
 function LSget(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
 function LSset(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 function toast(t) { var d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2800); }
@@ -487,8 +488,10 @@ function paintResult(E, ans, G) {
     else if (q.k === 'tf') $$('.tf button', qd).forEach(function (b) { if (b.dataset.v === a) b.classList.add('ok'); else if (b.dataset.v === u) b.classList.add('bad'); });
     else if (q.k === 'gap') $$('input[data-k]', qd).forEach(function (inp, k) { inp.value = (u || [])[k] || ''; inp.readOnly = true; inp.classList.add(x.ok ? 'ok' : 'bad'); });
     else if (q.k === 'wr') { var ta = $('textarea', qd); ta.value = u || ''; ta.readOnly = true; }
+    var XP = E.X ? (E._xp || (E._xp = dec(E.X) || [])) : null;
     var fb = $('.fbx', qd);
     if (q.k === 'wr' || q.k === 'gap' || !x.ok) fb.innerHTML = '<div class="fb ' + (x.ok ? 'ok' : 'bad') + '">' + (x.ok ? '✓ Đúng' : '✗ ' + (u == null || u === '' ? 'Chưa làm · ' : '') + 'Đáp án: <b>' + escU(x.a) + '</b>') + (q.k === 'wr' && x.ok ? ' · Đáp án: ' + escU(x.a) : '') + '</div>';
+    if (XP && XP[x.qi]) fb.innerHTML += '<div class="xp"><b class="t">💡 Giải thích – Tạm dịch</b>\n' + escU(XP[x.qi]) + '</div>';
   });
 }
 

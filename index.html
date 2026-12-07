@@ -406,9 +406,31 @@ function partsHtml(E) {
 }
 function anySplit(E) { return E.parts ? E.parts.some(function (p) { return hasPassage({ b: p.b, q: [1] }); }) : hasPassage(E); }
 function hasPassage(E) { var n = 0; (E.b || []).forEach(function (x) { n += (x.h || (x.c || []).join(' ')).length; }); return n > 380 && (E.q || []).length > 0; }
+/* ---- TRỘN theo từng HS: bài đọc/nghe giữ thứ tự câu, chỉ đảo đáp án; bài ngữ pháp (không có đoạn văn) đảo cả thứ tự câu trong phạm vi bài/phần ---- */
+function hstr(t) { var h = 2166136261; for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rng(seed) { var a = seed >>> 0; return function () { a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function perm(n, R) { var p = []; for (var i = 0; i < n; i++) p.push(i); for (var j = n - 1; j > 0; j--) { var k = Math.floor(R() * (j + 1)), t = p[j]; p[j] = p[k]; p[k] = t; } return p; }
+function encJ(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).split('').reverse().join(''); }
+function lockOpts(q) { return q.k !== 'mc' || q.img || !q.o || q.o.length < 3 || q.o.some(function (o) { return /\b(both|all|none|neither) (of )?(the )?(above|answers|[A-D]\b)|\b[A-D] (and|&|or) [A-D]\b/i.test(o); }); }
+function mixT(E, key) {
+  if (!E || E.open || !E.q || !E.K) return E;
+  var dang = !/^([6-9]|1[012])[sh]\d+/.test(key || ''), R = rng(hstr(String((student && student.sid) || 'guest').toLowerCase() + '|' + key));
+  var K = dec(E.K) || [], XP = E.X ? (dec(E.X) || []) : null, nQ = E.q.slice(), nK = K.slice(), nX = XP ? XP.slice() : null;
+  var R0 = E.parts ? E.parts.map(function (p) { return [p.q0, p.qn, p.b && p.b.length]; }) : [[0, E.q.length, (E.b && E.b.length) || E.au || E.ng]];
+  R0.forEach(function (r) {
+    var ord = dang && !r[2] ? perm(r[1], R) : perm(r[1], function () { return 0; }).sort(function (a, b) { return a - b; });
+    ord.forEach(function (j, pos) {
+      var src = r[0] + j, dst = r[0] + pos, q = E.q[src], a = K[src], q2 = {}; Object.keys(q).forEach(function (x) { q2[x] = q[x]; }); q2.n = E.q[dst].n;
+      if (typeof a === 'number' && !lockOpts(q)) { var p = perm(q.o.length, R); q2.o = p.map(function (t) { return q.o[t]; }); a = p.indexOf(a); }
+      nQ[dst] = q2; nK[dst] = a; if (nX) nX[dst] = XP[src];
+    });
+  });
+  var E2 = {}; Object.keys(E).forEach(function (x) { E2[x] = E[x]; }); E2.q = nQ; E2.K = encJ(nK); if (nX) E2.X = encJ(nX); return E2;
+}
 function startEx(o) {
   stopEx();
-  var E = o.E;
+  if (!o.E0) o.E0 = o.E;
+  var E = o.E = mixT(o.E0, o.key);
   EX = { o: o, E: E, ans: { g: {}, q: {} }, t0: Date.now(), viol: 0, done: false, plays: 0 };
   var split = anySplit(E);
   var h = '<div class="wrap" style="max-width:' + (split ? '1180px' : '900px') + '"><div class="topbar"><div class="t"><b>' + esc(o.label) + '</b><br>' + esc(o.title) + (E.min ? ' · ' + E.q.length + ' câu · ' + E.min + ' phút' : '') + '</div><div class="tm" id="tm">' + (E.min ? '⏱️ ' + mmss(E.min * 60) : '0:00') + '</div></div>';
@@ -485,7 +507,7 @@ function finishEx() {
   var r = S.data.ex[o.key] || {}; r.tries = (r.tries || 0) + 1; r.at = today(); r.ts = Date.now(); r.t = o.title; r.src = o.src;
   var G = null, txtAns;
   if (E.open) { var w = $('#opn').value; r.open = 1; r.best = 100; r.last = 100; r.ans = { w: w }; txtAns = w; }
-  else { G = grade(E, EX.ans); r.best = Math.max(r.best || 0, G.pct); r.last = G.pct; r.ans = EX.ans; }
+  else { G = grade(E, EX.ans); r.best = Math.max(r.best || 0, G.pct); r.last = G.pct; r.ans = EX.ans; r.mix = 1; }
   S.data.ex[o.key] = r; var d = day(); d.ex = (d.ex || 0) + 1; S.save();
   if (o.onDone) o.onDone();
   var pass = E.open || G.pct >= PASS;
@@ -562,6 +584,7 @@ function findEx(k) {
 function openReview(x) {
   findEx(x.k).then(function (E) {
     if (!E) { toast('Không tìm thấy bài này.'); return; }
+    if (x.r.mix) E = mixT(E, x.k);
     var o = { src: x.r.src, key: x.k, E: E, title: x.r.t || x.k, label: 'Xem lại', back: function () { renderHome(); } };
     var G = E.open ? null : grade(E, x.r.ans || { g: {}, q: {} });
     EX = { o: o, E: E, ans: x.r.ans, done: true };

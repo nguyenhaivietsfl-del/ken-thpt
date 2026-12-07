@@ -85,7 +85,7 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:20px 10px}
 </style>
 </head>
 <body>
-<header><div class="lg" id="logo">🏫 KEN THPT · Luyện tập Tiếng Anh<small>Global Success 6–12 · Dạng bài TN THPT · HSA · QDA · BCA</small></div><div class="who" id="who"></div></header>
+<header><div class="lg" id="logo">🏫 KEN THPT · Luyện tập Tiếng Anh<small>Global Success 6–12 · Dạng bài TN THPT · HSA · QDA · BCA · V-SAT</small></div><div class="who" id="who"></div></header>
 <main id="app"></main>
 <footer>Created by Nguyen Hai Viet – Lecturer at School of Foreign Languages, Thai Nguyen University<br>Bài tập: Supplementary Materials &amp; Homework Sheets – Tiếng Anh 6–12 Global Success (KEN Classes) · Chuyên đề TN THPT, HSA – QDA, BCA</footer>
 <script src="shared/ken-config.js?v=20261206"></script>
@@ -154,7 +154,7 @@ function exKey(src, a, b) { return src + '|' + a + '|' + b; }   /* ví dụ: 10s
 function rec(k) { return S.data.ex[k] || null; }
 
 /* ===================== TRANG CHÍNH ===================== */
-var TABS = [['g6', '6️⃣', 'Lớp 6'], ['g7', '7️⃣', 'Lớp 7'], ['g8', '8️⃣', 'Lớp 8'], ['g9', '9️⃣', 'Lớp 9'], ['g10', '🔟', 'Lớp 10'], ['g11', '1️⃣1️⃣', 'Lớp 11'], ['g12', '1️⃣2️⃣', 'Lớp 12'], ['tn', '🎯', 'Dạng bài TN THPT'], ['hsa', '🏛️', 'HSA · QDA'], ['bca', '👮', 'BCA (Công an)'], ['done', '📂', 'Bài đã làm']];
+var TABS = [['g6', '6️⃣', 'Lớp 6'], ['g7', '7️⃣', 'Lớp 7'], ['g8', '8️⃣', 'Lớp 8'], ['g9', '9️⃣', 'Lớp 9'], ['g10', '🔟', 'Lớp 10'], ['g11', '1️⃣1️⃣', 'Lớp 11'], ['g12', '1️⃣2️⃣', 'Lớp 12'], ['tn', '🎯', 'Dạng bài TN THPT'], ['hsa', '🏛️', 'HSA · QDA'], ['bca', '👮', 'BCA (Công an)'], ['vsat', '🎯', 'V-SAT (ĐH Thái Nguyên)'], ['done', '📂', 'Bài đã làm']];
 function renderHome() {
   if (!student || !student.email) return renderLogin();
   if (!S) loadState();
@@ -275,7 +275,7 @@ function renderTheory(g, b, u, U) {
 function speak(t) { try { var u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
 
 /* ===================== DẠNG BÀI (TN THPT · HSA – QDA · BCA) ===================== */
-var DTAB = { tn: { name: 'Dạng bài thi TN THPT', icon: '🎯', note: 'Luyện từng dạng bài của đề thi tốt nghiệp THPT môn Tiếng Anh (40 câu – 50 phút) theo cấu trúc hiện hành. Mỗi chuyên đề chia thành các ngày học nhẹ nhàng.' }, hsa: { name: 'Dạng bài HSA · QDA', icon: '🏛️', note: 'Các dạng câu hỏi phần Tiếng Anh của bài thi Đánh giá năng lực HSA (ĐHQG Hà Nội) – dùng chung cho QDA (Bộ Quốc phòng).' }, bca: { name: 'Dạng bài BCA (Công an)', icon: '👮', note: 'Các dạng câu hỏi chủ đề Ngôn ngữ Anh trong bài thi đánh giá tuyển sinh CAND (Bộ Công an): Phonetics – Lexico-grammar – Reading.' } };
+var DTAB = { tn: { name: 'Dạng bài thi TN THPT', icon: '🎯', note: 'Luyện từng dạng bài của đề thi tốt nghiệp THPT môn Tiếng Anh (40 câu – 50 phút) theo cấu trúc hiện hành. Mỗi chuyên đề chia thành các ngày học nhẹ nhàng.' }, hsa: { name: 'Dạng bài HSA · QDA', icon: '🏛️', note: 'Các dạng câu hỏi phần Tiếng Anh của bài thi Đánh giá năng lực HSA (ĐHQG Hà Nội) – dùng chung cho QDA (Bộ Quốc phòng).' }, vsat: { name: 'Dạng bài V-SAT (ĐH Thái Nguyên)', icon: '🎯', note: 'Các dạng câu hỏi bài thi V-SAT môn Tiếng Anh (mức C1–C2, 60 phút): Đúng/Sai thông báo – Đọc hiểu – Ghép nối – Điền 1 từ. Tách từ 50 đề V-SAT; làm đề đầy đủ có tính giờ ở web KEN THI THỬ.' }, bca: { name: 'Dạng bài BCA (Công an)', icon: '👮', note: 'Các dạng câu hỏi chủ đề Ngôn ngữ Anh trong bài thi đánh giá tuyển sinh CAND (Bộ Công an): Phonetics – Lexico-grammar – Reading.' } };
 function renderDangTab(t) {
   var M = (window.DGMETA || {})[t], D = DTAB[t], tb = $('#tb');
   if (!M || !M.length) { tb.innerHTML = '<div class="card"><h2>' + D.icon + ' ' + D.name + '</h2><p class="muted">' + D.note + '</p><p>⏳ Phần này đang được cập nhật – em quay lại sau nhé.</p></div>'; return; }

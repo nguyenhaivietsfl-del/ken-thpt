@@ -114,7 +114,7 @@ function copyText(u, msg) {
 function loadScript(src) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
 function dec(s) { try { var b = atob(String(s).split('').reverse().join('')); return JSON.parse(decodeURIComponent(escape(b))); } catch (e) { return null; } }
 function titleCase(t) { var sm = { and: 1, the: 1, of: 1, for: 1, to: 1, a: 1, in: 1, on: 1, with: 1, at: 1, by: 1 }; return String(t).split(' ').map(function (w, i) { var l = w.toLowerCase(); return i && sm[l] ? l : w; }).join(' '); }
-var PASS = 80;
+var PASS = 70;
 var BOOK = { s: { name: 'Supplementary Materials', short: 'SUP', icon: '📗', note: 'Bài tập bổ trợ trên lớp (bám sát đề giữa kì, cuối kì)' }, h: { name: 'Homework Sheets', short: 'HW', icon: '📘', note: 'Bài tập về nhà nâng cao (B1+ – B2)' } };
 var PART = { A: '🎧 Listening', B: '📢 Notices & Ads', C: '🔀 Sentence Ordering', D: '🧩 Cloze Reading', E: '📖 Reading', F: '📝 Vocabulary & Grammar', G: '✍️ Writing' };
 
@@ -513,7 +513,7 @@ function finishEx() {
   var pass = E.open || G.pct >= PASS;
   if (window.KT) KT.ev(E.open ? 'write' : 'ex', o.title, E.open ? '' : G.pct, { ok: G ? G.ok : '', n: G ? G.tot : '', pass: pass, mins: Math.round(secs / 6) / 10, viol: EX.viol, answers: E.open ? ['Bài viết: ' + txtAns.slice(0, 3000)] : G.rows.map(function (x) { return (x.ok ? '✓ ' : '✗ ') + x.lb + ': HS ' + (x.u || '(bỏ trống)') + (x.ok ? '' : ' · Đúng ' + x.a); }) });
   var txt = '🏫 KEN THPT – ' + o.title + '\n👤 ' + (st.name || '') + ' · ' + (st.stt ? 'STT ' + st.stt + ' · ' : '') + 'Lớp ' + (st.cls || '') + ' · ' + (st.school || '') + '\n🕒 ' + nowStr() + ' · làm ' + mmss(secs) + ' phút' + (EX.viol ? ' · ⚠️ vi phạm ' + EX.viol + ' lần' : '') + (E.min ? ' · ⏱️ test ' + E.min + ' phút' : '') + (EX.why ? ' · ' + EX.why : '') +
-    (E.open ? '\n✍️ Bài viết (' + (txtAns.trim() ? txtAns.trim().split(/\s+/).length : 0) + ' từ):\n' + txtAns : '\n🎯 Kết quả: ' + G.ok + '/' + G.tot + ' câu = ' + G.pct + '% ' + (pass ? '✅' : '❌ (chưa đạt 80%)') + (G.ok < G.tot ? '\n\n❌ Câu sai:\n' + G.rows.filter(function (x) { return !x.ok; }).map(function (x) { return x.lb + ': em chọn ' + (x.u || '(bỏ trống)') + ' → đúng: ' + x.a; }).join('\n') : ''));
+    (E.open ? '\n✍️ Bài viết (' + (txtAns.trim() ? txtAns.trim().split(/\s+/).length : 0) + ' từ):\n' + txtAns : '\n🎯 Kết quả: ' + G.ok + '/' + G.tot + ' câu = ' + G.pct + '% ' + (pass ? '✅' : '❌ (chưa đạt 70%)') + (G.ok < G.tot ? '\n\n❌ Câu sai:\n' + G.rows.filter(function (x) { return !x.ok; }).map(function (x) { return x.lb + ': em chọn ' + (x.u || '(bỏ trống)') + ' → đúng: ' + x.a; }).join('\n') : ''));
   showResult(o, E, r.ans, G, txt, secs, false);
   if (window.KT) KT.sync(600);
 }
@@ -524,7 +524,7 @@ function showResult(o, E, ans, G, txt, secs, review) {
     h += '<div class="card center"><div class="muted small">' + esc(o.title) + '</div><h2>✍️ Em đã nộp bài viết</h2><p class="small muted">So sánh bài của em với <b>bài mẫu</b> bên dưới, gạch chân ý hay, từ vựng hay để học.</p>';
   } else {
     var pass = G.pct >= PASS;
-    h += '<div class="card center"><div class="muted small">' + esc(o.title) + '</div><div class="score" style="color:' + (pass ? 'var(--ok)' : 'var(--bad)') + '">' + G.pct + '<small>%</small></div><h2>' + G.ok + '/' + G.tot + ' câu đúng · ' + (pass ? '🎉 Đạt!' : '📚 Chưa đạt 80% – xem lại và làm lại nhé!') + '</h2>';
+    h += '<div class="card center"><div class="muted small">' + esc(o.title) + '</div><div class="score" style="color:' + (pass ? 'var(--ok)' : 'var(--bad)') + '">' + G.pct + '<small>%</small></div><h2>' + G.ok + '/' + G.tot + ' câu đúng · ' + (pass ? '🎉 Đạt!' : '📚 Chưa đạt 70% – xem lại và làm lại nhé!') + '</h2>';
   }
   h += '<div class="row" style="justify-content:center">' + (txt ? '<button class="btn pri" id="cp">📋 Sao chép kết quả gửi Zalo</button>' : '') + (E.min ? '' : '<button class="btn ok" id="again">🔁 Làm lại</button>') + '<button class="btn ghost" id="list">← Quay lại</button></div></div>';
   if (E.parts) h += partsHtml(E) + '<div style="display:none">';
@@ -543,6 +543,7 @@ function showResult(o, E, ans, G, txt, secs, review) {
   if (E.nt) h += '<div class="card small muted">📌 ' + esc(E.nt) + '</div>';
   h += '</div>';
   app.innerHTML = h; window.scrollTo(0, 0);
+  if (!review && !E.open && G && window.KEN_PASS) { var pl = KEN_PASS.mount({ app: 'thpt', key: o.key, title: o.title, pct: G.pct, st: student }); if (pl && txt) txt += '\n' + pl; }
   if (!E.open) paintResult(E, ans, G);
   if ($('#cp')) $('#cp').onclick = function () { copyText(txt, 'Đã sao chép! Mở Zalo, giữ ngón tay vào ô chat → Dán để gửi giáo viên.'); };
   if ($('#again')) $('#again').onclick = function () { startEx(o); };
@@ -633,6 +634,7 @@ window.KEN_GUARD = {
 };
 </script>
 <script src="shared/ken-guard.js"></script>
+<script src="shared/ken-pass.js?v=1"></script>
 <script>window.KEN_ACCT = { app: 'thpt', student: 'kth_student', keys: ['kth_'], skip: ['kth_view'] };</script>
 <script src="shared/ken-account.js"></script>
 </body>

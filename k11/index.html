@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<title>KEN – Ôn thi cuối kì I Tiếng Anh 11 (luyện theo dạng)</title>
+<title>KEN – Ôn thi cuối kì I Tiếng Anh 10 &amp; 11 (luyện theo dạng)</title>
 <style>
 :root{--pri:#0f766e;--pri2:#2563eb;--ok:#15803d;--bad:#dc2626;--warn:#d97706;--bg:#f2f7f6;--card:#fff;--txt:#111827;--mut:#6b7280;--line:#e5e7eb}
 *{box-sizing:border-box}html,body{margin:0;padding:0}
@@ -85,15 +85,15 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:20px 10px}
 </style>
 </head>
 <body>
-<header><div class="lg" id="logo">📝 KEN · Ôn thi cuối kì I – Tiếng Anh 11<small>Luyện theo dạng · có giải thích · đạt 70% mới qua bài</small></div><div class="who" id="who"></div></header>
+<header><div class="lg" id="logo">📝 KEN · Ôn thi cuối kì I – Tiếng Anh 10 &amp; 11<small>Luyện theo dạng · có giải thích · đạt 70% mới qua bài</small></div><div class="who" id="who"></div></header>
 <main id="app"></main>
 <footer>Created by Nguyen Hai Viet – Lecturer at School of Foreign Languages, Thai Nguyen University<br>Bài tập: Supplementary Materials &amp; Homework Sheets – Tiếng Anh 6–12 Global Success (KEN Classes) · Chuyên đề TN THPT, HSA – QDA, BCA</footer>
 <script src="../shared/ken-config.js?v=20261206"></script>
-<script src="../data/gs/meta.js?v=20261206"></script>
-<script src="data/dang/meta.js?v=20261206" onerror="window.DGMETA=null"></script>
+<script src="../data/gs/meta.js?v=20261207"></script>
+<script src="data/dang/meta.js?v=20261207" onerror="window.DGMETA=null"></script>
 <script>
 /* ===================== TIỆN ÍCH ===================== */
-var V = '20261206';
+var V = '20261207';
 var app = document.getElementById('app');
 function $(s, r) { return (r || document).querySelector(s); }
 function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -119,7 +119,7 @@ var BOOK = { s: { name: 'Supplementary Materials', short: 'SUP', icon: '📗', n
 var PART = { A: '🎧 Listening', B: '📢 Notices & Ads', C: '🔀 Sentence Ordering', D: '🧩 Cloze Reading', E: '📖 Reading', F: '📝 Vocabulary & Grammar', G: '✍️ Writing' };
 
 /* ===================== HỌC SINH & TIẾN TRÌNH ===================== */
-var student = LSget('k11_student', null), S = null, view = LSget('k11_view', { tab: 'k11', book: 's' }), EX = null, RV = null;
+var student = LSget('k11_student', null), S = null, view = LSget('k11_view', { tab: (student && /^\s*10/.test(student.cls || '')) ? 'k10' : 'k11', book: 's' }), EX = null, RV = null;
 function sk() { return 'k11_state_' + String((student && student.sid) || 'guest').toLowerCase(); }
 function loadState() { var d = LSget(sk(), null) || {}; d.ex = d.ex || {}; d.days = d.days || {}; S = { data: d, save: function () { LSset(sk(), S.data); } }; }
 function day() { var t = today(); S.data.days[t] = S.data.days[t] || {}; return S.data.days[t]; }
@@ -127,7 +127,7 @@ function saveView() { LSset('k11_view', { tab: view.tab, book: view.book }); }
 function updateWho() { $('#who').innerHTML = student ? esc(student.name) + '<br><span style="opacity:.85">' + esc(student.cls || '') + (student.email ? ' · ' + esc(student.email) : '') + '</span>' : ''; }
 function renderLogin() {
   var st = student || {};
-  app.innerHTML = '<div class="wrap"><div class="card" style="max-width:560px;margin:3vh auto"><h1>📝 Ôn thi cuối kì I – Tiếng Anh 11</h1><p class="muted small">Bài tập <b>Supplementary Materials</b> và <b>Homework Sheets</b> Tiếng Anh 10 – 11 – 12 Global Success (mỗi unit chia thành <b>15 ngày học trong 3 tuần</b>), luyện <b>các dạng bài TN THPT, HSA – QDA và BCA</b>. Làm xong có điểm, đáp án và nút sao chép kết quả gửi giáo viên qua Zalo.</p>' +
+  app.innerHTML = '<div class="wrap"><div class="card" style="max-width:560px;margin:3vh auto"><h1>📝 Ôn thi cuối kì I – Tiếng Anh 10 &amp; 11</h1><p class="muted small">Ôn theo đề cương cuối kì I <b>lớp 10</b> và <b>lớp 11</b>: từ vựng, ngữ pháp và 6 dạng bài như đề thi (40 câu – 50 phút). Mỗi bài có đáp án + giải thích, đạt từ <b>70%</b> mới qua bài. Ở ô <b>Lớp</b> em ghi đúng lớp (VD: 10A1, 11A2) để web mở đúng phần.</p>' +
     '<form id="lf"><h3>Thông tin học sinh</h3><label class="f">Họ và tên</label><input class="in" name="name" required value="' + esc(st.name || '') + '">' +
     '<label class="f">Mã học sinh (hoặc số điện thoại)</label><input class="in" name="sid" required value="' + esc(st.sid || '') + '">' +
     '<label class="f">Trường</label><input class="in" name="school" required value="' + esc(st.school || '') + '">' +
@@ -142,7 +142,7 @@ function renderLogin() {
     if (!s.name || !s.sid || !s.school || !s.cls || !s.teacher) { $('#lerr').textContent = 'Em điền đủ thông tin nhé.'; return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { $('#lerr').textContent = 'Em phải nhập email (để lưu tiến trình học).'; if (f.kemail) f.kemail.focus(); return; }
     s.email = em; if (f.kstt) s.stt = +f.kstt.value || '';
-    view.tab = 'k11';
+    view.tab = /^\s*10/.test(s.cls) ? 'k10' : 'k11';
     student = s; LSset('k11_student', s); loadState(); updateWho(); renderHome();
   };
 }
@@ -154,7 +154,7 @@ function exKey(src, a, b) { return src + '|' + a + '|' + b; }   /* ví dụ: 10s
 function rec(k) { return S.data.ex[k] || null; }
 
 /* ===================== TRANG CHÍNH ===================== */
-var TABS = [['k11', '📝', 'Ôn thi cuối kì I – Lớp 11'], ['done', '📂', 'Bài đã làm']];
+var TABS = [['k10', '🔟', 'Cuối kì I – Lớp 10'], ['k11', '📝', 'Cuối kì I – Lớp 11'], ['done', '📂', 'Bài đã làm']];
 function renderHome() {
   if (!student || !student.email) return renderLogin();
   if (!S) loadState();
@@ -275,7 +275,7 @@ function renderTheory(g, b, u, U) {
 function speak(t) { try { var u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
 
 /* ===================== DẠNG BÀI (TN THPT · HSA – QDA · BCA) ===================== */
-var DTAB = { k11: { name: 'Ôn thi cuối kì I – Tiếng Anh 11', icon: '📝', note: 'Ôn theo đúng đề cương cuối kì I (Đào Duy Từ Education System, 2026-2027): từ vựng Unit 3–5, ngữ pháp và 6 dạng bài như đề thi 40 câu – 50 phút. Mỗi bài có đáp án + giải thích; đạt từ 70% mới qua bài. Làm đề tổng hợp có tính giờ ở trang <b>KEN THI THỬ lớp 11</b>.' }, tn: { name: 'Dạng bài thi TN THPT', icon: '🎯', note: 'Luyện từng dạng bài của đề thi tốt nghiệp THPT môn Tiếng Anh (40 câu – 50 phút) theo cấu trúc hiện hành. Mỗi chuyên đề chia thành các ngày học nhẹ nhàng.' }, hsa: { name: 'Dạng bài HSA · QDA', icon: '🏛️', note: 'Các dạng câu hỏi phần Tiếng Anh của bài thi Đánh giá năng lực HSA (ĐHQG Hà Nội) – dùng chung cho QDA (Bộ Quốc phòng).' }, vsat: { name: 'Dạng bài V-SAT (ĐH Thái Nguyên)', icon: '🎯', note: 'Các dạng câu hỏi bài thi V-SAT môn Tiếng Anh (mức C1–C2, 60 phút): Đúng/Sai thông báo – Đọc hiểu – Ghép nối – Điền 1 từ. Tách từ 50 đề V-SAT; làm đề đầy đủ có tính giờ ở web KEN THI THỬ.' }, bca: { name: 'Dạng bài BCA (Công an)', icon: '👮', note: 'Các dạng câu hỏi chủ đề Ngôn ngữ Anh trong bài thi đánh giá tuyển sinh CAND (Bộ Công an): Phonetics – Lexico-grammar – Reading.' } };
+var DTAB = { k10: { name: 'Ôn thi cuối kì I – Tiếng Anh 10', icon: '🔟', note: 'Ôn theo đúng đề cương cuối kì I lớp 10 (2026-2027): từ vựng Unit 3–5 (Music · For a better community · Inventions), ngữ pháp và 6 dạng bài như đề thi 40 câu – 50 phút. Mỗi bài có đáp án + giải thích; đạt từ 70% mới qua bài. Làm đề tổng hợp có tính giờ ở trang <b>KEN THI THỬ lớp 10 &amp; 11</b>.' }, k11: { name: 'Ôn thi cuối kì I – Tiếng Anh 11', icon: '📝', note: 'Ôn theo đúng đề cương cuối kì I (Đào Duy Từ Education System, 2026-2027): từ vựng Unit 3–5, ngữ pháp và 6 dạng bài như đề thi 40 câu – 50 phút. Mỗi bài có đáp án + giải thích; đạt từ 70% mới qua bài. Làm đề tổng hợp có tính giờ ở trang <b>KEN THI THỬ lớp 10 &amp; 11</b>.' }, tn: { name: 'Dạng bài thi TN THPT', icon: '🎯', note: 'Luyện từng dạng bài của đề thi tốt nghiệp THPT môn Tiếng Anh (40 câu – 50 phút) theo cấu trúc hiện hành. Mỗi chuyên đề chia thành các ngày học nhẹ nhàng.' }, hsa: { name: 'Dạng bài HSA · QDA', icon: '🏛️', note: 'Các dạng câu hỏi phần Tiếng Anh của bài thi Đánh giá năng lực HSA (ĐHQG Hà Nội) – dùng chung cho QDA (Bộ Quốc phòng).' }, vsat: { name: 'Dạng bài V-SAT (ĐH Thái Nguyên)', icon: '🎯', note: 'Các dạng câu hỏi bài thi V-SAT môn Tiếng Anh (mức C1–C2, 60 phút): Đúng/Sai thông báo – Đọc hiểu – Ghép nối – Điền 1 từ. Tách từ 50 đề V-SAT; làm đề đầy đủ có tính giờ ở web KEN THI THỬ.' }, bca: { name: 'Dạng bài BCA (Công an)', icon: '👮', note: 'Các dạng câu hỏi chủ đề Ngôn ngữ Anh trong bài thi đánh giá tuyển sinh CAND (Bộ Công an): Phonetics – Lexico-grammar – Reading.' } };
 function renderDangTab(t) {
   var M = (window.DGMETA || {})[t], D = DTAB[t], tb = $('#tb');
   if (!M || !M.length) { tb.innerHTML = '<div class="card"><h2>' + D.icon + ' ' + D.name + '</h2><p class="muted">' + D.note + '</p><p>⏳ Phần này đang được cập nhật – em quay lại sau nhé.</p></div>'; return; }

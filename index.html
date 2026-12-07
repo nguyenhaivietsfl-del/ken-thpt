@@ -154,14 +154,14 @@ function exKey(src, a, b) { return src + '|' + a + '|' + b; }   /* ví dụ: 10s
 function rec(k) { return S.data.ex[k] || null; }
 
 /* ===================== TRANG CHÍNH ===================== */
-var TABS = [['g6', '6️⃣', 'Lớp 6'], ['g7', '7️⃣', 'Lớp 7'], ['g8', '8️⃣', 'Lớp 8'], ['g9', '9️⃣', 'Lớp 9'], ['g10', '🔟', 'Lớp 10'], ['g11', '1️⃣1️⃣', 'Lớp 11'], ['g12', '1️⃣2️⃣', 'Lớp 12'], ['tn', '🎯', 'Dạng bài TN THPT'], ['hsa', '🏛️', 'HSA · QDA'], ['bca', '👮', 'BCA (Công an)'], ['vsat', '🎯', 'V-SAT (ĐH Thái Nguyên)'], ['done', '📂', 'Bài đã làm']];
+var TABS = [['g6', '6️⃣', 'Lớp 6'], ['g7', '7️⃣', 'Lớp 7'], ['g8', '8️⃣', 'Lớp 8'], ['g9', '9️⃣', 'Lớp 9'], ['g10', '🔟', 'Lớp 10'], ['g11', '1️⃣1️⃣', 'Lớp 11'], ['g12', '1️⃣2️⃣', 'Lớp 12'], ['tn', '🎯', 'Dạng bài TN THPT'], ['toan', '🧮', 'TOÁN – TN THPT'], ['hsa', '🏛️', 'HSA · QDA'], ['bca', '👮', 'BCA (Công an)'], ['vsat', '🎯', 'V-SAT (ĐH Thái Nguyên)'], ['done', '📂', 'Bài đã làm']];
 function renderHome() {
   if (!student || !student.email) return renderLogin();
   if (!S) loadState();
   stopEx(); RV = null;
   var h = '<div class="wrap"><div class="tabs" style="grid-template-columns:repeat(auto-fill,minmax(110px,1fr))">' + TABS.map(function (t) { return '<button class="tab' + (view.tab === t[0] ? ' on' : '') + '" data-t="' + t[0] + '"><span class="i">' + t[1] + '</span>' + t[2] + (t[0] === 'done' ? ' (' + Object.keys(S.data.ex).length + ')' : '') + '</button>'; }).join('') + '</div><div id="tb"></div></div>';
   app.innerHTML = h;
-  $$('.tab').forEach(function (b) { b.onclick = function () { view.tab = b.dataset.t; view.u = null; view.d = null; view.th = null; view.cd = null; saveView(); renderHome(); }; });
+  $$('.tab').forEach(function (b) { b.onclick = function () { if (b.dataset.t === 'toan') { location.href = 'toan/'; return; } view.tab = b.dataset.t; view.u = null; view.d = null; view.th = null; view.cd = null; saveView(); renderHome(); }; });
   if (/^g([6-9]|1[012])$/.test(view.tab)) { if (view.u) renderUnit(); else renderGrade(); }
   else if (view.tab === 'done') renderDone();
   else renderDangTab(view.tab);

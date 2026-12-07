@@ -411,7 +411,8 @@ function hstr(t) { var h = 2166136261; for (var i = 0; i < t.length; i++) { h ^=
 function rng(seed) { var a = seed >>> 0; return function () { a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function perm(n, R) { var p = []; for (var i = 0; i < n; i++) p.push(i); for (var j = n - 1; j > 0; j--) { var k = Math.floor(R() * (j + 1)), t = p[j]; p[j] = p[k]; p[k] = t; } return p; }
 function encJ(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).split('').reverse().join(''); }
-function lockOpts(q) { return q.k !== 'mc' || q.img || !q.o || q.o.length < 3 || q.o.some(function (o) { return /\b(both|all|none|neither) (of )?(the )?(above|answers|[A-D]\b)|\b[A-D] (and|&|or) [A-D]\b/i.test(o); }); }
+function ordOpts(q) { return q.o && q.o.every(function (o) { return /^\s*(Paragraph|Para\.?|Đoạn)\s*\d|^\s*\[\s*[IVX]+\s*\]\s*$/i.test(String(o)); }); }
+function lockOpts(q) { return ordOpts(q) || q.k !== 'mc' || q.img || !q.o || q.o.length < 3 || q.o.some(function (o) { return /\b(both|all|none|neither) (of )?(the )?(above|answers|[A-D]\b)|\b[A-D] (and|&|or) [A-D]\b/i.test(o); }); }
 function mixT(E, key) {
   if (!E || E.open || !E.q || !E.K) return E;
   var dang = !/^([6-9]|1[012])[sh]\d+/.test(key || ''), R = rng(hstr(String((student && student.sid) || 'guest').toLowerCase() + '|' + key));

@@ -90,10 +90,10 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:20px 10px}
 <footer>Created by Nguyen Hai Viet – Lecturer at School of Foreign Languages, Thai Nguyen University<br>Bài tập: Supplementary Materials &amp; Homework Sheets – Tiếng Anh 6–12 Global Success (KEN Classes) · Chuyên đề TN THPT, HSA – QDA, BCA</footer>
 <script src="shared/ken-config.js?v=20261206"></script>
 <script src="data/gs/meta.js?v=20261206"></script>
-<script src="data/dang/meta.js?v=20261206" onerror="window.DGMETA=null"></script>
+<script src="data/dang/meta.js?v=20261211" onerror="window.DGMETA=null"></script>
 <script>
 /* ===================== TIỆN ÍCH ===================== */
-var V = '20261206';
+var V = '20261211';
 var app = document.getElementById('app');
 function $(s, r) { return (r || document).querySelector(s); }
 function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -275,13 +275,14 @@ function renderTheory(g, b, u, U) {
 function speak(t) { try { var u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
 
 /* ===================== DẠNG BÀI (TN THPT · HSA – QDA · BCA) ===================== */
-var DTAB = { tn: { name: 'Dạng bài thi TN THPT', icon: '🎯', note: 'Luyện từng dạng bài của đề thi tốt nghiệp THPT môn Tiếng Anh (40 câu – 50 phút) theo cấu trúc hiện hành. Mỗi chuyên đề chia thành các ngày học nhẹ nhàng.' }, hsa: { name: 'Dạng bài HSA · QDA', icon: '🏛️', note: 'Các dạng câu hỏi phần Tiếng Anh của bài thi Đánh giá năng lực HSA (ĐHQG Hà Nội) – dùng chung cho QDA (Bộ Quốc phòng).' }, vsat: { name: 'Dạng bài V-SAT (ĐH Thái Nguyên)', icon: '🎯', note: 'Các dạng câu hỏi bài thi V-SAT môn Tiếng Anh (mức C1–C2, 60 phút): Đúng/Sai thông báo – Đọc hiểu – Ghép nối – Điền 1 từ. Tách từ 50 đề V-SAT; làm đề đầy đủ có tính giờ ở web KEN THI THỬ.' }, bca: { name: 'Dạng bài BCA (Công an)', icon: '👮', note: 'Các dạng câu hỏi chủ đề Ngôn ngữ Anh trong bài thi đánh giá tuyển sinh CAND (Bộ Công an): Phonetics – Lexico-grammar – Reading.' } };
+var DTAB = { tn: { name: 'Dạng bài thi TN THPT', icon: '🎯', note: 'Luyện từng dạng bài của đề thi tốt nghiệp THPT môn Tiếng Anh (40 câu – 50 phút) theo cấu trúc hiện hành. Mỗi chuyên đề chia thành các ngày học nhẹ nhàng.' }, hsa: { name: 'Dạng bài HSA · QDA', icon: '🏛️', note: 'Các dạng câu hỏi phần Tiếng Anh của bài thi Đánh giá năng lực HSA (ĐHQG Hà Nội) – dùng chung cho QDA (Bộ Quốc phòng).' }, vsat: { name: 'Dạng bài V-SAT (ĐH Thái Nguyên)', icon: '🎯', note: 'Các dạng câu hỏi bài thi V-SAT môn Tiếng Anh (60 phút, chọn LEVEL 1: B1–B2 hoặc LEVEL 2: B2–C1): Đúng/Sai thông báo – Đọc hiểu – Ghép nối – Điền 1 từ. Tách từ 50 đề V-SAT; làm đề đầy đủ có tính giờ ở web KEN THI THỬ.' }, bca: { name: 'Dạng bài BCA (Công an)', icon: '👮', note: 'Các dạng câu hỏi chủ đề Ngôn ngữ Anh trong bài thi đánh giá tuyển sinh CAND (Bộ Công an): Phonetics – Lexico-grammar – Reading.' } };
 function renderDangTab(t) {
   var M = (window.DGMETA || {})[t], D = DTAB[t], tb = $('#tb');
   if (!M || !M.length) { tb.innerHTML = '<div class="card"><h2>' + D.icon + ' ' + D.name + '</h2><p class="muted">' + D.note + '</p><p>⏳ Phần này đang được cập nhật – em quay lại sau nhé.</p></div>'; return; }
   if (view.cd) return renderCD(t, M.filter(function (x) { return x.id === view.cd; })[0]);
-  var TM = view.tm === 1;
-  var h = '<div class="card"><h2>' + D.icon + ' ' + D.name + '</h2><p class="muted small">' + D.note + '</p><div class="seg" style="display:flex;gap:8px;margin:10px 0 14px"><button class="btn' + (TM ? ' ghost' : ' pri') + '" id="m0">📅 Luyện tập theo ngày</button><button class="btn' + (TM ? ' pri' : ' ghost') + '" id="m1">🧪 Kiểm tra tại lớp (Test)</button></div>' + (TM ? '<p class="small" style="background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:8px 12px">🧪 <b>Bài test tính giờ</b> – giáo viên giao “Chuyên đề … · Test số …” để làm tại lớp. Hết giờ hệ thống tự nộp; rời trang / chia đôi / thu nhỏ màn hình bị ghi vi phạm, <b>5 lần vi phạm tự thu bài</b>.</p>' : '') + '<div class="grid">';
+  var TM = view.tm === 1, LVS = '';
+  if (t === 'vsat') { var vl = view.vlv || 1; M = M.filter(function (x) { return (x.lv || 2) === vl; }); LVS = '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px"><button class="btn' + (vl === 1 ? ' pri' : ' ghost') + '" id="vl1">🟢 LEVEL 1 (B1–B2)</button><button class="btn' + (vl === 2 ? ' pri' : ' ghost') + '" id="vl2">🟠 LEVEL 2 (B2–C1)</button></div><p class="small muted">' + (vl === 1 ? 'LEVEL 1: mức B1–B2, tương đương đề minh họa V-SAT (khoảng 15% câu C1).' : 'LEVEL 2: mức B2–C1, khó hơn đề minh họa một bậc.') + '</p>'; }
+  var h = '<div class="card"><h2>' + D.icon + ' ' + D.name + '</h2><p class="muted small">' + D.note + '</p>' + LVS + '<div class="seg" style="display:flex;gap:8px;margin:10px 0 14px"><button class="btn' + (TM ? ' ghost' : ' pri') + '" id="m0">📅 Luyện tập theo ngày</button><button class="btn' + (TM ? ' pri' : ' ghost') + '" id="m1">🧪 Kiểm tra tại lớp (Test)</button></div>' + (TM ? '<p class="small" style="background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:8px 12px">🧪 <b>Bài test tính giờ</b> – giáo viên giao “Chuyên đề … · Test số …” để làm tại lớp. Hết giờ hệ thống tự nộp; rời trang / chia đôi / thu nhỏ màn hình bị ghi vi phạm, <b>5 lần vi phạm tự thu bài</b>.</p>' : '') + '<div class="grid">';
   M.forEach(function (c) {
     if (TM) { var tdn = 0; for (var k = 1; k <= (c.nt || 0); k++) if (rec(exKey(c.id, 't', k))) tdn++;
       h += '<button class="tile" data-c="' + c.id + '"><span class="small muted">' + esc(c.tag || '') + '</span><b>' + esc(c.name) + '</b><span class="small">🧪 ' + (c.nt || 0) + ' bài test · đã làm ' + tdn + '</span><div class="bar"><i style="width:' + Math.round(tdn / Math.max(1, c.nt || 0) * 100) + '%"></i></div></button>'; return; }
@@ -290,6 +291,7 @@ function renderDangTab(t) {
   });
   tb.innerHTML = h + '</div></div>';
   $('#m0').onclick = function () { view.tm = 0; saveView(); renderHome(); };
+  [1, 2].forEach(function (n) { var b = $('#vl' + n); if (b) b.onclick = function () { view.vlv = n; saveView(); renderHome(); }; });
   $('#m1').onclick = function () { view.tm = 1; saveView(); renderHome(); };
   $$('.tile[data-c]').forEach(function (x) { x.onclick = function () { view.cd = x.dataset.c; view.d = null; renderHome(); }; });
 }

@@ -14,7 +14,7 @@
     if (document.getElementById('pvBar')) return;
     var b = document.createElement('div'); b.id = 'pvBar';
     b.style.cssText = 'position:relative;z-index:5;background:#fef3c7;color:#92400e;border-bottom:2px solid #fcd34d;padding:8px 14px;font-size:14px;font-weight:700;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap';
-    b.innerHTML = '👩‍🏫 Chế độ giáo viên xem thử – tiến độ chỉ lưu trên máy này, không gửi lên bảng theo dõi. <button style="border:0;background:#92400e;color:#fff;border-radius:10px;padding:5px 12px;font-weight:700;cursor:pointer">Thoát xem thử</button>';
+    b.innerHTML = (window.TEACH ? '👩‍🏫 Chế độ GIẢNG DẠY – không tính giờ, chọn đáp án là kiểm tra ngay, kết quả không gửi lên bảng theo dõi. ' : '👩‍🏫 Chế độ giáo viên xem thử – tiến độ chỉ lưu trên máy này, không gửi lên bảng theo dõi. ') + '<button style="border:0;background:#92400e;color:#fff;border-radius:10px;padding:5px 12px;font-weight:700;cursor:pointer">Thoát</button>';
     b.querySelector('button').onclick = function () { location.href = location.pathname; };
     var h = document.querySelector('header'); h && h.parentNode ? h.parentNode.insertBefore(b, h.nextSibling) : document.body.prepend(b);
   }
@@ -44,7 +44,7 @@
     var _rl = window.renderLogin;
     if (typeof _rl === 'function') window.renderLogin = renderLogin = function () { var r = _rl.apply(this, arguments); addBtn(); return r; };
     addBtn();
-    if (/[?&]preview=1/.test(location.search)) {
+    if (/[?&](preview|day)=1/.test(location.search)) {
       var pw = ''; try { pw = localStorage.getItem('ken_t_pw') || sessionStorage.getItem('ken_t_pw') || ''; } catch (e) {}
       if (pw) check(pw, startPreview, ask); else ask();
     }

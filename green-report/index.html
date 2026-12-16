@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Green Living Report Contest – Unit 3 · Lesson 6 Writing · Task 4</title>
+<style>
+:root{--g:#15803d;--g2:#166534;--gs:#dcfce7;--pk:#be185d;--pks:#fce7f3;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--bg:#f4faf3;--y:#fde68a}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 14px 40px}
+header.hero{background:linear-gradient(135deg,#14532d,#15803d 55%,#65a30d);color:#fff;border-radius:20px;padding:18px 22px;position:relative;overflow:hidden;box-shadow:0 8px 24px rgba(21,128,61,.25)}
+header.hero:after{content:"🌳";position:absolute;right:18px;bottom:-14px;font-size:96px;opacity:.35}
+.hero .sc{font-size:13px;letter-spacing:.12em;font-weight:700;opacity:.9}
+.hero h1{margin:4px 0 2px;font-size:clamp(24px,4vw,40px);letter-spacing:.02em;font-weight:900}
+.hero p{margin:2px 0;opacity:.95}
+.task{background:#fff;border-left:6px solid var(--g);border-radius:14px;padding:12px 16px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.task b.t{color:var(--g2)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.btn:hover{border-color:var(--g)}
+.btn.pri{background:var(--g);border-color:var(--g);color:#fff}
+.btn.sm{padding:5px 10px;font-size:14px;border-radius:10px}
+.btn.on{background:var(--g2);color:#fff;border-color:var(--g2)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.step{background:#fff;border-radius:14px;padding:10px 14px;border:2px solid var(--line)}
+.step h3{margin:0 0 6px;font-size:15px;color:var(--g2)}
+.groups{display:flex;gap:6px;flex-wrap:wrap}
+.groups button{width:52px;height:44px;border-radius:12px;border:2px solid var(--line);background:#fff;font:800 18px inherit;font-family:inherit;cursor:pointer}
+.groups button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.probs{display:flex;gap:8px;flex-wrap:wrap}
+.pb{flex:1;min-width:150px;border-radius:999px;border:2px solid #fdba74;background:#fff;padding:10px 14px;font:800 16px inherit;font-family:inherit;cursor:pointer}
+.pb.on.tj{background:var(--pks);border-color:var(--pk);color:var(--pk)}
+.pb.on.ap{background:var(--gs);border-color:var(--g);color:var(--g2)}
+.timer{font:800 28px ui-monospace,Menlo,Consolas,monospace;color:var(--g2)}
+.timer.low{color:#dc2626}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
+.poster{border-radius:18px;padding:16px;background:var(--gs);border:2px solid #86efac}
+.poster.tj{background:var(--pks);border-color:#f9a8d4}
+.poster h2{margin:0;text-align:center;font-size:30px;font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--g2)}
+.poster.tj h2{color:var(--pk)}
+.poster .meta{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin:4px 2px 10px;color:#374151}
+.sec{background:rgba(255,255,255,.85);border:2px dashed #9ca3af;border-radius:14px;padding:10px 12px;margin:10px 0}
+.sec h4{margin:0 0 6px;font-size:14px;letter-spacing:.06em}
+.sec textarea{width:100%;border:1.5px solid #d1d5db;border-radius:10px;padding:9px 10px;font:16px/1.55 inherit;font-family:inherit;resize:vertical;background:#fff;min-height:64px}
+.sec textarea:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 3px rgba(21,128,61,.15)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{border:1.5px solid #a7f3d0;background:#ecfdf5;color:#065f46;border-radius:999px;padding:4px 10px;font:600 13.5px inherit;font-family:inherit;cursor:pointer}
+.chip.ue{border-color:#fcd34d;background:#fffbeb;color:#92400e}
+.chip:hover{filter:brightness(.95)}
+.side .card{background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.side h3{margin:0 0 8px;font-size:16px;color:var(--g2)}
+.idea{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px;margin:5px 0;font:14.5px/1.4 inherit;font-family:inherit;cursor:pointer}
+.idea:hover{border-color:var(--g);background:#f0fdf4}
+.idea small{display:block;color:var(--mut);font-style:italic}
+.tabs{display:flex;gap:6px;margin-bottom:8px}
+.tabs button{flex:1}
+table.ck{width:100%;border-collapse:collapse;font-size:14.5px}
+table.ck td{border-bottom:1px solid var(--line);padding:6px 4px;vertical-align:top}
+.ok{color:#15803d;font-weight:800}.no{color:#b91c1c;font-weight:800}
+.wc{font-weight:800;font-size:22px}
+.found{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.found span{background:var(--y);border-radius:6px;padding:0 6px;font-size:13px}
+.preview{white-space:pre-wrap;background:#fff;border-radius:14px;padding:14px 16px;border:1.5px solid var(--line);font-size:16px}
+.preview mark{background:#bbf7d0;border-radius:3px}.preview mark.u{background:#fde68a}
+table.ue{width:100%;border-collapse:collapse;font-size:14.5px}table.ue td,table.ue th{border:1px solid #d1d5db;padding:6px 8px;vertical-align:top}table.ue th{background:#f0fdf4}
+.model{background:#f8fafc;border-left:5px solid var(--g);border-radius:10px;padding:10px 12px;margin:8px 0;white-space:pre-wrap;font-size:15px}
+.vote{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.vote div{background:#fff;border:2px solid var(--line);border-radius:14px;text-align:center;padding:8px}
+.vote b{display:block;font-size:30px;color:var(--g2)}
+.hide{display:none!important}
+footer{text-align:center;font-size:12.5px;color:#6b7280;padding:20px 10px}
+/* trình chiếu */
+.show{position:fixed;inset:0;background:#fff;z-index:50;overflow:auto;padding:3vh 4vw}
+.show .poster{max-width:1100px;margin:0 auto;font-size:clamp(20px,2.3vw,30px)}
+.show .poster h2{font-size:clamp(34px,4vw,56px)}
+.show .sec p{margin:.2em 0;white-space:pre-wrap}
+.show .x{position:fixed;right:16px;top:12px}
+.sugg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-bottom:14px}.sugg .card{background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 2px 10px rgba(0,0,0,.05)}.sugg h3{margin:0 0 8px;color:var(--g2);font-size:17px}
+td.pick{cursor:pointer}td.pick:hover{background:#f0fdf4}td.pick small{display:block;color:var(--mut);font-style:italic}
+.xg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}.yn{display:flex;gap:4px}.yn button{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:3px 8px;font:700 13px inherit;font-family:inherit;cursor:pointer}.yn button.y.on{background:#15803d;color:#fff;border-color:#15803d}.yn button.n.on{background:#dc2626;color:#fff;border-color:#dc2626}
+.lb{display:block;font-weight:700;font-size:14px;margin-top:8px}.lb textarea{width:100%;border:1.5px solid #d1d5db;border-radius:10px;padding:7px 9px;font:15px inherit;font-family:inherit;margin-top:3px}
+.hint{font-size:12px;color:var(--mut)}
+table.bd{width:100%;border-collapse:collapse;font-size:14.5px}table.bd td,table.bd th{border:1px solid #e5e7eb;padding:6px 8px;text-align:left}table.bd th{background:#f5f3ff}
+@media (max-width:900px){.sugg,.xg{grid-template-columns:1fr}}
+@media (max-width:900px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.vote{grid-template-columns:repeat(2,1fr)}}
+@media print{body{background:#fff}.wrap>*:not(#printArea){display:none!important}#printArea{display:block!important}.show{position:static}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="sc">SCHOOL OF FOREIGN LANGUAGES · THAI NGUYEN UNIVERSITY</div>
+    <h1>GREEN LIVING REPORT CONTEST</h1>
+    <p>Unit 3: Green Living · Lesson 6: Writing – <i>A problem-solving report on green solutions</i></p>
+  </header>
+
+  <div class="task"><b class="t">📢 Context.</b> The <b>School of Foreign Languages</b> is holding the <b>GREEN LIVING REPORT CONTEST</b>. Students take part in <b>4 groups</b>. Each group chooses one problem at our school – <b>Problem 1: Traffic jams</b> or <b>Problem 2: Air pollution</b> – and writes a report to the School's Board, describing the problems and suggesting green solutions. The best report will be chosen by the whole class.<br>
+<b class="t">Task 4.</b> Choose one of the problems and write a <b>problem-solving report</b>. Use the model in Task 2 and the <b>useful expressions</b> to help you.</div>
+
+  <div class="steps">
+    <div class="step"><h3>① Your group</h3><div class="groups" id="groups"></div></div>
+    <div class="step"><h3>② Choose a problem</h3><div class="probs"><button class="pb tj" data-p="tj">🚗 Problem 1: Traffic jams</button><button class="pb ap" data-p="ap">🏭 Problem 2: Air pollution</button></div></div>
+    <div class="step"><h3>③ Group work time</h3><div class="bar"><span class="timer" id="tm">10:00</span><button class="btn sm" id="tGo">▶ Start</button><button class="btn sm" data-min="5">5'</button><button class="btn sm" data-min="10">10'</button><button class="btn sm" data-min="15">15'</button></div></div>
+  </div>
+
+  <div id="pick" class="task" style="text-align:center;border-left-color:#f59e0b;font-size:18px">👆 Chọn <b>nhóm</b> và <b>problem</b> ở trên – bảng <b>Suggested ideas</b> và <b>Useful expressions</b> sẽ hiện ra để các nhóm viết.</div>
+  <div id="work" class="hide">
+  <div class="sugg" id="sugg">
+    <div class="card"><h3 id="sgT">📋 Suggested ideas for problems and solutions</h3><p class="small" style="margin:0 0 6px;color:var(--mut)">Bấm vào một ý để chèn vào bài (ô Problems / Solutions).</p><table class="ue" id="sgTb"></table></div>
+    <div class="card"><h3>🗂 Useful expressions</h3><table class="ue"><tr><th>Function</th><th>Linking word + Structure</th></tr>
+      <tr><td><b>Giving problems</b></td><td><button class="chip ue" data-ue="p0">Firstly, there is a problem with …</button><br><button class="chip ue" data-ue="p1">Secondly, the problem is that …</button><br><button class="chip ue" data-ue="p2">In addition, many students/people …</button></td></tr>
+      <tr><td><b>Giving solutions</b></td><td><button class="chip ue" data-ue="s0">First, we should …</button><br><button class="chip ue" data-ue="s1">Next, we can …</button><br><button class="chip ue" data-ue="s2">Finally, one solution is to …</button></td></tr></table></div>
+  </div>
+  <div class="grid">
+    <section>
+      <div class="poster" id="poster">
+        <h2 id="pTitle">Air Pollution</h2>
+        <div class="meta"><span>Conducted by group <span id="gNo">1</span></span><span id="scBy">Scored by group ____</span></div>
+        <div class="sec"><h4>INTRODUCTION</h4><textarea id="intro" rows="2"></textarea></div>
+        <div class="sec"><h4>– PROBLEMS</h4>
+          <div class="chips" id="ueP"></div>
+          <textarea id="probs" rows="5" placeholder="Firstly, there is a problem with … Secondly, the problem is that …"></textarea></div>
+        <div class="sec"><h4>– SOLUTIONS</h4>
+          <div class="chips" id="ueS"></div>
+          <textarea id="sols" rows="5" placeholder="First, we should … Next, we can … Finally, one solution is to …"></textarea></div>
+        <div class="sec"><h4>CONCLUSION</h4><textarea id="conc" rows="3"></textarea></div>
+      </div>
+      <div class="bar" style="margin-top:10px">
+        <button class="btn pri" id="bShow">🖥 Trình chiếu poster</button>
+        <button class="btn" id="bCopy">📋 Sao chép bài</button>
+        <button class="btn" id="bPrint">🖨 In poster</button>
+        <button class="btn" id="bReset">↺ Viết lại</button>
+      </div>
+      <h3 style="margin:16px 0 6px;color:var(--g2)">👀 Bài viết hoàn chỉnh <small style="color:var(--mut);font-weight:400">(<mark style="background:#bbf7d0">xanh</mark> = từ vựng green solutions · <mark style="background:#fde68a">vàng</mark> = useful expressions)</small></h3>
+      <div class="preview" id="prev"></div>
+    </section>
+
+    <aside class="side">
+      <div class="card">
+        <h3>✅ Assessment checklist <small style="color:var(--mut);font-weight:400">(tự kiểm tra)</small></h3>
+        <table class="ck" id="ck"></table>
+        <div style="margin-top:8px">Số từ: <span class="wc" id="wc">0</span> <small style="color:var(--mut)">(checklist: khoảng 80–100 từ)</small></div>
+      </div>
+      <div class="card">
+        <h3>🌿 Green vocabulary <small style="color:var(--mut);font-weight:400">– bấm để chèn</small></h3>
+        <div id="ib"></div>
+      </div>
+    </aside>
+  </div>
+  </div>
+
+  <div class="task" id="cross" style="border-left-color:#7c3aed">
+    <h3 style="margin:0 0 6px;color:#5b21b6">🔄 Post-writing – Chấm chéo giữa các nhóm</h3>
+    <p style="margin:0 0 8px">Viết xong, các nhóm <b>đổi máy theo vòng</b>: <b>Nhóm 1 → chấm Nhóm 2 → chấm Nhóm 3 → chấm Nhóm 4 → chấm Nhóm 1</b> (hoặc giáo viên đổi tuỳ ý). Nhóm nhận máy mở phần này, đọc bài của nhóm bạn, tích YES/NO theo checklist và ghi nhận xét.</p>
+    <div class="xg">
+      <div><div class="bar" style="margin-bottom:8px">Bài đang chấm: <b id="xWho">–</b> · Nhóm chấm: <span class="groups" id="xBy"></span></div>
+        <div class="preview" id="xRep" style="max-height:340px;overflow:auto"></div></div>
+      <div><table class="ck" id="xCk"></table>
+        <label class="lb">👍 Điểm tốt<textarea id="xGood" rows="2" placeholder="VD: Clear structure, good green vocabulary…"></textarea></label>
+        <label class="lb">✏️ Cần sửa<textarea id="xFix" rows="2" placeholder="VD: Add one more solution, check spelling…"></textarea></label>
+        <div class="bar" style="margin-top:8px"><span>Điểm: <b class="wc" id="xScore">0</b>/10</span><button class="btn pri" id="xSave">💾 Lưu kết quả chấm</button></div>
+        <div id="xMsg" style="color:#15803d;font-weight:700;margin-top:6px"></div></div>
+    </div>
+  </div>
+
+  <div class="task" style="border-left-color:#f59e0b">
+    <h3 style="margin:0 0 8px;color:#92400e">🏆 Bảng kết quả &amp; bình chọn</h3>
+    <div id="board" style="margin-bottom:10px"></div>
+    <p style="margin:0 0 8px">Đại diện các nhóm trình bày poster, cả lớp giơ tay bình chọn <b>bài báo cáo ấn tượng nhất</b>. Giáo viên bấm + / − để đếm phiếu.</p>
+    <div class="vote" id="vote"></div>
+    <div class="bar" style="margin-top:10px"><button class="btn sm" id="vReset">↺ Xoá phiếu</button><button class="btn sm" id="bModel">📘 Bài mẫu gợi ý (giáo viên)</button></div>
+    <div id="models" class="hide"></div>
+  </div>
+</div>
+<div id="printArea" class="hide"></div>
+<footer>Created by <b>Nguyen Hai Viet</b> – Lecturer at School of Foreign Languages, Thai Nguyen University</footer>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)}, $$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+var P={
+ tj:{name:'Traffic Jams',title:'traffic jams',
+  intro:'This report describes the problems of traffic jams at the gate of the School of Foreign Languages and suggests some solutions to the problems.',
+  probs:[['Thousands of students ride motorbikes to school and arrive at the same time before the first class.','Hàng nghìn sinh viên đi xe máy đến trường cùng lúc trước tiết 1.'],
+   ['Students park their bikes and motorbikes on the pavement in front of the school gate.','Học sinh dựng xe đạp, xe máy trên vỉa hè trước cổng trường.'],
+   ['Street vendors and food stalls near the gate take up a lot of space on the road.','Hàng rong, quán ăn gần cổng lấn chiếm lòng đường.'],
+   ['Students gather at the gate after school, so the road becomes narrow and dangerous.','Học sinh tụ tập ở cổng sau giờ học làm đường hẹp và nguy hiểm.'],
+   ['Traffic jams cause noise, air pollution and even accidents around the school.','Ùn tắc gây ồn, ô nhiễm không khí và cả tai nạn quanh trường.']],
+  sols:[['encourage students to walk, cycle or take public transport to school.','khuyến khích đi bộ, đạp xe, đi xe buýt.'],
+   ['set up a larger parking area and a drop-off zone inside the campus.','làm bãi gửi xe rộng hơn và khu đưa – đón trong khuôn viên.'],
+   ['arrange different class times for different faculties and years.','xếp giờ học lệch nhau giữa các khoá, các lớp.'],
+   ['ask Youth Union volunteers to guide traffic at the school gate.','nhờ đoàn viên thanh niên tình nguyện phân luồng ở cổng trường.'],
+   ['ask the local authorities to move the food stalls away from the gate.','đề nghị chính quyền dời các quán hàng khỏi cổng trường.'],
+   ['organise a university bus or carpool service for students living in the same area.','tổ chức xe buýt của trường hoặc đi chung xe theo khu vực.']]},
+ ap:{name:'Air Pollution',title:'air pollution',
+  intro:'This report describes the problems of air pollution at the School of Foreign Languages and suggests some solutions to the problems.',
+  probs:[['Too many motorbikes and cars make the air around the school dirty.','Quá nhiều xe máy, ô tô làm bẩn không khí quanh trường.'],
+   ['People burn trash and make a lot of smoke near the school.','Người dân đốt rác, tạo nhiều khói gần trường.'],
+   ['Dry leaves are sometimes burnt in the schoolyard, which causes smoke and fires.','Lá khô đôi khi bị đốt trong sân trường, gây khói và cháy.'],
+   ['Drivers and ride-hailing bikers leave their engines running while they wait at the school gate.','Tài xế, xe ôm công nghệ để xe nổ máy khi chờ ở cổng trường.'],
+   ['There is a lot of dust from the construction site and the unpaved road nearby.','Nhiều bụi từ công trường và con đường đất gần đó.']],
+  sols:[['encourage students to walk or ride bicycles to school on some days.','khuyến khích đi bộ, đạp xe đến trường vào một số ngày.'],
+   ['put more trash bins around the area and tell people not to burn trash.','đặt thêm thùng rác và nhắc người dân không đốt rác.'],
+   ['create compost piles for dry leaves instead of burning them.','ủ lá khô thành phân compost thay vì đốt.'],
+   ['plant more trees around the school to clean the air.','trồng thêm cây quanh trường để lọc không khí.'],
+   ['remind drivers to turn off their engines while they are waiting.','nhắc tài xế tắt máy xe khi chờ.'],
+   ['use public transport such as school buses to reduce exhaust fumes.','đi phương tiện công cộng như xe buýt trường để giảm khói xe.']]}
+};
+var CONC='These solutions will make our school cleaner, safer, and greener. We recommend that all students and teachers take action as soon as possible.';
+var UEP=['Firstly, there is a problem with ','Secondly, the problem is that ','In addition, many students ','In addition, many people '];
+var UES=['First, we should ','Next, we can ','Finally, one solution is to ','To solve this problem, we propose the following solutions. '];
+var VOC=[['public transport','phương tiện công cộng'],['recycle','tái chế'],['compost piles','đống ủ phân hữu cơ'],['automatic','tự động'],['cycle / ride bicycles','đạp xe'],['exhaust fumes','khói xe'],['carbon emissions','khí thải carbon'],['eco-friendly','thân thiện với môi trường'],['reduce air pollution','giảm ô nhiễm không khí'],['traffic congestion','ùn tắc giao thông'],['carpool','đi chung xe'],['plant trees','trồng cây'],['a greener environment','môi trường xanh hơn'],['raise awareness of','nâng cao nhận thức về'],['take action','hành động']];
+var GREEN=['public transport','recycl','compost','automatic','cycl','bicycle','bike','walk','exhaust','fume','emission','eco-friendly','environment','pollution','pollute','green','clean','tree','carpool','school bus','bus','smoke','trash bin','rubbish','waste','energy','fresh air','sustainab','dust','traffic','reduce'];
+var UE=['firstly, there is a problem with','secondly, the problem is that','in addition, many','first, we should','next, we can','finally, one solution is to','to solve this problem'];
+
+var st=LS.get('glrc_state',{g:1,p:null,d:{},sc:{}}); st.sc=st.sc||{};
+function key(){return st.g+'-'+st.p}
+function cur(){var d=st.d[key()];if(!d){d={intro:P[st.p].intro,probs:'',sols:'',conc:CONC};st.d[key()]=d}return d}
+function save(){LS.set('glrc_state',st)}
+
+/* nhóm */
+$('#groups').innerHTML=[1,2,3,4].map(function(g){return '<button data-g="'+g+'">'+g+'</button>'}).join('');
+$('#groups').onclick=function(e){var b=e.target.closest('button');if(!b)return;st.g=+b.dataset.g;save();load()};
+$$('.pb').forEach(function(b){b.onclick=function(){st.p=b.dataset.p;save();load()}});
+
+function insertAt(ta,txt){
+  var s=ta.selectionStart!=null&&document.activeElement===ta?ta.selectionStart:ta.value.length,v=ta.value;
+  var pre=v.slice(0,s), sep=pre&&!/\s$/.test(pre)?' ':'';
+  ta.value=pre+sep+txt+v.slice(s); var pos=(pre+sep+txt).length; ta.focus(); try{ta.setSelectionRange(pos,pos)}catch(e){}
+  ta.dispatchEvent(new Event('input'));
+}
+$('#ueP').innerHTML=UEP.map(function(x){return '<button class="chip ue">'+x.trim()+' …</button>'}).join('');
+$('#ueS').innerHTML=UES.map(function(x){return '<button class="chip ue">'+x.trim()+' …</button>'}).join('');
+$$('#ueP .chip').forEach(function(c,i){c.onclick=function(){insertAt($('#probs'),UEP[i])}});
+$$('#ueS .chip').forEach(function(c,i){c.onclick=function(){insertAt($('#sols'),UES[i])}});
+
+function lowFirst(s){return s.charAt(0).toLowerCase()+s.slice(1)}
+function addProb(sx){var ta=$('#probs'),v=ta.value.trim();
+  if(/(that|with)\s*$/i.test(v)) sx=lowFirst(sx);
+  else if(/many (students|people)\s*$/i.test(v)) sx=sx.replace(/^(Many|Too many) (students|parents|people)\s*/i,'');
+  else if(!v) sx='Firstly, there is a problem with '+(st.p==='tj'?'traffic at the school gate':'the air around our school')+'. '+sx;
+  else if(/[.!?]\s*$/.test(v)) sx=(sentences(v)<=2?'Secondly, the problem is that ':'In addition, ')+lowFirst(sx);
+  insertAt(ta,sx+' ');}
+function addSol(t){var tb=$('#sols'),w=tb.value.trim();
+  if(/(should|can|is to|propose the following solutions\.)\s*$/i.test(w)) {}
+  else if(!w) t='First, we should '+t; else t=(sentences(w)===1?'Next, we can ':sentences(w)===2?'Finally, one solution is to ':'We can also ')+t;
+  insertAt(tb,t+' ');}
+function drawSugg(){var p=P[st.p],n=Math.max(p.probs.length,p.sols.length),h='<tr><th>Problems</th><th>Solutions</th></tr>';
+  $('#sgT').textContent='📋 Suggested ideas – Problem: '+p.name;
+  for(var i=0;i<n;i++){var a=p.probs[i],b=p.sols[i];
+    h+='<tr><td'+(a?' class="pick" data-pp="'+i+'"':'')+'>'+(a?(i+1)+'. '+a[0]+'<small>'+a[1]+'</small>':'')+'</td><td'+(b?' class="pick" data-ss="'+i+'"':'')+'>'+(b?'abcdefgh'[i]+'. … '+b[0]+'<small>'+b[1]+'</small>':'')+'</td></tr>';}
+  $('#sgTb').innerHTML=h;
+  $$('#sgTb [data-pp]').forEach(function(td){td.onclick=function(){addProb(p.probs[+td.dataset.pp][0])}});
+  $$('#sgTb [data-ss]').forEach(function(td){td.onclick=function(){addSol(p.sols[+td.dataset.ss][0])}});
+  $('#ib').innerHTML=VOC.map(function(x,i){return '<button class="idea" data-i="'+i+'"><b>'+x[0]+'</b><small>'+x[1]+'</small></button>'}).join('');
+  $$('#ib .idea').forEach(function(b){b.onclick=function(){var a=lastTa||$('#sols');insertAt(a,VOC[+b.dataset.i][0].split(' / ')[0]+' ')}});
+}
+var lastTa=null;['probs','sols','intro','conc'].forEach(function(k){$('#'+k).addEventListener('focus',function(){lastTa=this})});
+$$('[data-ue]').forEach(function(c){c.onclick=function(){var k=c.dataset.ue;insertAt(k[0]==='p'?$('#probs'):$('#sols'),(k[0]==='p'?UEP:UES)[+k[1]])}});
+function report(){var d=cur();return 'Introduction\n'+d.intro.trim()+'\n\nProblems\n'+d.probs.trim()+'\n\nSolutions\n'+d.sols.trim()+'\n\nConclusion\n'+d.conc.trim()}
+function body(){var d=cur();return [d.intro,d.probs,d.sols,d.conc].join(' ')}
+function words(s){return (s.match(/[A-Za-z0-9’'\-]+/g)||[]).length}
+function sentences(s){return (s.match(/[^.!?]+[.!?]+/g)||[]).filter(function(x){return words(x)>=4}).length}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function paint(){
+  var d=cur(),txt=body(),low=txt.toLowerCase(),n=words(txt);
+  var nP=sentences(d.probs),nS=sentences(d.sols);
+  var g=GREEN.filter(function(w){return low.indexOf(w)>-1});
+  var u=UE.filter(function(w){return low.indexOf(w)>-1});
+  var c=[[d.intro.trim()&&d.probs.trim()&&d.sols.trim()&&d.conc.trim(),'The writing is in the form of a <b>simple report</b> (Introduction – Problems – Solutions – Conclusion).'],
+    [nP>=2&&nS>=2,'There are <b>2 supporting ideas</b> for the chosen problem, including <b>2 green solutions</b>. <small>(Problems: '+nP+' câu · Solutions: '+nS+' câu)</small>'],
+    [n>=80&&n<=120,'The report is about <b>80–100 words</b>. <small>(hiện có '+n+' từ)</small>'],
+    [g.length>=3,'It uses <b>words and phrases</b> related to “Green solutions”.<div class="found">'+g.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>'],
+    [u.length>=3,'It uses <b>useful expressions</b> in the report. <small>('+u.length+'/6)</small>']];
+  $('#ck').innerHTML=c.map(function(x,i){return '<tr><td>'+(i+1)+'</td><td>'+x[1]+'</td><td class="'+(x[0]?'ok':'no')+'">'+(x[0]?'YES':'NO')+'</td></tr>'}).join('');
+  $('#wc').textContent=n; $('#wc').style.color=n>=80&&n<=120?'#15803d':n>120?'#b45309':'#b91c1c';
+  var h=esc(report());
+  UE.forEach(function(w){h=h.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark class="u">$1</mark>')});
+  ['public transport','compost piles','compost','recycle','recycling','automatic','exhaust fumes','emissions','eco-friendly','cycle','bicycles','plant more trees','trees','school bus','carpool','greener','pollution'].forEach(function(w){h=h.replace(new RegExp('\\b('+w+')\\b(?![^<]*<\\/mark>)','ig'),'<mark>$1</mark>')});
+  $('#prev').innerHTML=h.replace(/^(Introduction|Problems|Solutions|Conclusion)$/gm,'<b>$1</b>');
+}
+function load(){
+  $$('#groups button').forEach(function(b){b.classList.toggle('on',+b.dataset.g===st.g)});
+  $$('.pb').forEach(function(b){b.classList.toggle('on',b.dataset.p===st.p)});
+  $('#pick').classList.toggle('hide',!!st.p); $('#work').classList.toggle('hide',!st.p); $('#cross').classList.toggle('hide',!st.p);
+  drawBoard(); if(!st.p) return;
+  var p=P[st.p],d=cur();
+  $('#poster').className='poster '+st.p; $('#pTitle').textContent=p.name; $('#gNo').textContent=st.g;
+  var sc=st.sc[key()]; $('#scBy').textContent='Scored by group '+(sc?sc.by+' · '+sc.score+'/10':'____');
+  ['intro','probs','sols','conc'].forEach(function(k){$('#'+k).value=d[k]});
+  drawSugg(); paint(); drawX();
+}
+['intro','probs','sols','conc'].forEach(function(k){$('#'+k).addEventListener('input',function(){cur()[k]=this.value;save();paint();drawX()})});
+
+/* đồng hồ */
+var T=600,left=600,tid=null;
+function fmt(s){return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function tick(){$('#tm').textContent=fmt(left);$('#tm').classList.toggle('low',left<=60)}
+$('#tGo').onclick=function(){if(tid){clearInterval(tid);tid=null;this.textContent='▶ Start';return}
+  this.textContent='⏸ Pause';tid=setInterval(function(){left--;tick();if(left<=0){clearInterval(tid);tid=null;$('#tGo').textContent='▶ Start';$('#tm').textContent='⏰ Time up!';try{new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=').play()}catch(e){}}},1000)};
+$$('[data-min]').forEach(function(b){b.onclick=function(){clearInterval(tid);tid=null;$('#tGo').textContent='▶ Start';T=left=+b.dataset.min*60;tick()}});
+
+/* trình chiếu / in / sao chép */
+function posterHTML(){var p=P[st.p],d=cur();
+  return '<div class="poster '+st.p+'"><h2>'+p.name+'</h2><div class="meta"><span>Conducted by group '+st.g+'</span><span>Scored by group '+(st.sc[key()]?st.sc[key()].by+' · '+st.sc[key()].score+'/10':'____')+'</span></div>'+
+  [['INTRODUCTION',d.intro],['– PROBLEMS',d.probs],['– SOLUTIONS',d.sols],['CONCLUSION',d.conc]].map(function(x){return '<div class="sec"><h4>'+x[0]+'</h4><p>'+esc(x[1])+'</p></div>'}).join('')+(st.sc[key()]&&(st.sc[key()].good||st.sc[key()].fix)?'<div class="sec" style="border-color:#7c3aed"><h4>PEER FEEDBACK – Group '+st.sc[key()].by+'</h4><p>👍 '+esc(st.sc[key()].good)+'<br>✏️ '+esc(st.sc[key()].fix)+'</p></div>':'')+'</div>'}
+$('#bShow').onclick=function(){var z=document.createElement('div');z.className='show';z.innerHTML='<button class="btn x">✕ Đóng</button>'+posterHTML();document.body.appendChild(z);z.querySelector('.x').onclick=function(){z.remove()};try{z.requestFullscreen&&z.requestFullscreen()}catch(e){}};
+$('#bPrint').onclick=function(){var a=$('#printArea');a.innerHTML=posterHTML();a.classList.remove('hide');window.print();setTimeout(function(){a.classList.add('hide')},500)};
+$('#bCopy').onclick=function(){var t='GREEN LIVING REPORT CONTEST – Group '+st.g+' – '+P[st.p].name+'\n\n'+report()+'\n\n('+words(body())+' words)';
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){alert('Đã sao chép bài viết!')},function(){var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove();alert('Đã sao chép bài viết!')})};
+$('#bReset').onclick=function(){if(!confirm('Xoá bài của nhóm '+st.g+' ('+P[st.p].name+') và viết lại?'))return;delete st.d[key()];save();load()};
+
+/* chấm chéo */
+var CK=['The writing is in the form of a <b>simple report</b>.','There are <b>2 supporting ideas</b> for the chosen problem, including <b>2 green solutions</b>.','The report is about <b>80–100 words</b>.','It uses <b>words and phrases</b> related to “Green solutions.”','It uses <b>useful expressions</b> in the report.'];
+var X={k:null,by:null,yes:[null,null,null,null,null]};
+function autoCk(){var d=cur(),txt=body(),low=txt.toLowerCase(),n=words(txt);
+  return [!!(d.intro.trim()&&d.probs.trim()&&d.sols.trim()&&d.conc.trim()),sentences(d.probs)>=2&&sentences(d.sols)>=2,n>=80&&n<=120,GREEN.filter(function(w){return low.indexOf(w)>-1}).length>=3,UE.filter(function(w){return low.indexOf(w)>-1}).length>=3]}
+function drawX(){if(!st.p)return;var old=st.sc[key()];
+  if(X.k!==key()){X={k:key(),by:old?old.by:((st.g+2)%4)+1,yes:old?old.yes.slice():[null,null,null,null,null]};$('#xGood').value=old?old.good:'';$('#xFix').value=old?old.fix:'';$('#xMsg').textContent=old?'✔ Đã lưu: Nhóm '+old.by+' chấm '+old.score+'/10':'';}
+  $('#xWho').textContent='Group '+st.g+' – '+P[st.p].name+' ('+words(body())+' words)';
+  $('#xBy').innerHTML=[1,2,3,4].filter(function(g){return g!==st.g}).map(function(g){return '<button data-xb="'+g+'" class="'+(X.by===g?'on':'')+'">'+g+'</button>'}).join('');
+  $$('#xBy button').forEach(function(b){b.onclick=function(){X.by=+b.dataset.xb;drawX()}});
+  $('#xRep').innerHTML=$('#prev').innerHTML;
+  var au=autoCk();
+  $('#xCk').innerHTML='<tr><td><b>No.</b></td><td><b>Criteria</b></td><td><b>YES / NO</b></td></tr>'+CK.map(function(c,i){return '<tr><td>'+(i+1)+'</td><td>'+c+'<div class="hint">Máy gợi ý: '+(au[i]?'YES':'NO')+'</div></td><td><div class="yn"><button class="y'+(X.yes[i]===true?' on':'')+'" data-y="'+i+'">YES</button><button class="n'+(X.yes[i]===false?' on':'')+'" data-n="'+i+'">NO</button></div></td></tr>'}).join('');
+  $$('#xCk [data-y]').forEach(function(b){b.onclick=function(){X.yes[+b.dataset.y]=true;drawX()}});
+  $$('#xCk [data-n]').forEach(function(b){b.onclick=function(){X.yes[+b.dataset.n]=false;drawX()}});
+  $('#xScore').textContent=X.yes.filter(function(v){return v===true}).length*2;
+}
+$('#xSave').onclick=function(){if(X.yes.some(function(v){return v===null})){alert('Hãy chọn YES hoặc NO cho cả 5 tiêu chí.');return}
+  var sc={by:X.by,yes:X.yes.slice(),score:X.yes.filter(function(v){return v}).length*2,good:$('#xGood').value.trim(),fix:$('#xFix').value.trim()};
+  st.sc[key()]=sc;save();load();$('#xMsg').textContent='✔ Đã lưu: Nhóm '+sc.by+' chấm bài Nhóm '+st.g+' – '+sc.score+'/10';};
+function drawBoard(){var ks=Object.keys(st.sc||{});
+  if(!ks.length){$('#board').innerHTML='<p style="color:#6b7280;margin:0">Chưa có kết quả chấm chéo trên máy này.</p>';return}
+  $('#board').innerHTML='<table class="bd"><tr><th>Bài của</th><th>Problem</th><th>Nhóm chấm</th><th>Điểm</th><th>👍 Điểm tốt</th><th>✏️ Cần sửa</th></tr>'+ks.sort().map(function(k){var a=k.split('-'),v=st.sc[k];return '<tr><td>Group '+a[0]+'</td><td>'+P[a[1]].name+'</td><td>Group '+v.by+'</td><td><b>'+v.score+'/10</b></td><td>'+esc(v.good)+'</td><td>'+esc(v.fix)+'</td></tr>'}).join('')+'</table>'}
+
+/* bình chọn */
+var V=LS.get('glrc_vote',[0,0,0,0]);
+function drawV(){$('#vote').innerHTML=V.map(function(v,i){return '<div>Group '+(i+1)+'<b>'+v+'</b><button class="btn sm" data-v="'+i+'" data-d="-1">−</button> <button class="btn sm pri" data-v="'+i+'" data-d="1">+</button></div>'}).join('');
+  $$('#vote [data-v]').forEach(function(b){b.onclick=function(){V[+b.dataset.v]=Math.max(0,V[+b.dataset.v]+ +b.dataset.d);LS.set('glrc_vote',V);drawV()}})}
+$('#vReset').onclick=function(){V=[0,0,0,0];LS.set('glrc_vote',V);drawV()};
+drawV();
+
+/* bài mẫu */
+var MODELS={tj:['This report describes the problems of traffic jams at the school gate in our school and suggests some solutions to the problems.',
+ 'Firstly, there is a problem with private vehicles. Thousands of students ride motorbikes to school and arrive at the same time before the first class, so the road is always crowded. Secondly, the problem is that students park their bikes on the pavement, which makes the road narrow and dangerous.',
+ 'First, we should encourage students to walk, cycle or take public transport to school. Next, we can ask Youth Union volunteers to guide traffic at the school gate.',CONC],
+ ap:['This report describes the problems of air pollution in our school and suggests some solutions to the problems.',
+ 'Firstly, there is a problem with traffic. Too many motorbikes and cars make the air around the school dirty. Secondly, the problem is that people burn trash and dry leaves near the school, which produces a lot of smoke.',
+ 'First, we should encourage students to walk or ride bicycles to school on some days. Next, we can put more trash bins around the area and create compost piles for dry leaves instead of burning them.',CONC]};
+$('#bModel').onclick=function(){var m=$('#models');m.classList.toggle('hide');
+  m.innerHTML=['tj','ap'].map(function(k){var x=MODELS[k];var t='Introduction\n'+x[0]+'\n\nProblems\n'+x[1]+'\n\nSolutions\n'+x[2]+'\n\nConclusion\n'+x[3];
+    return '<h4 style="margin:10px 0 4px">'+P[k].name+' <small style="color:#6b7280">('+words(x.join(' '))+' words)</small> <button class="btn sm" data-use="'+k+'">Dùng làm mẫu cho nhóm đang chọn</button></h4><div class="model">'+esc(t)+'</div>'}).join('');
+  $$('[data-use]').forEach(function(b){b.onclick=function(){if(!confirm('Thay bài hiện tại bằng bài mẫu?'))return;st.p=b.dataset.use;var x=MODELS[st.p];st.d[key()]={intro:x[0],probs:x[1],sols:x[2],conc:x[3]};save();load();window.scrollTo(0,0)}})};
+
+load(); tick();
+})();
+</script>
+</body>
+</html>

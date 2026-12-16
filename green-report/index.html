@@ -77,7 +77,7 @@ footer{text-align:center;font-size:12.5px;color:#6b7280;padding:20px 10px}
 .show .poster h2{font-size:clamp(34px,4vw,56px)}
 .show .sec p{margin:.2em 0;white-space:pre-wrap}
 .show .x{position:fixed;right:16px;top:12px}
-.sugg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-bottom:14px}.sugg .card{background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 2px 10px rgba(0,0,0,.05)}.sugg h3{margin:0 0 8px;color:var(--g2);font-size:17px}
+.sugg,#ib{-webkit-user-select:none;user-select:none}.idea{cursor:default}.sugg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-bottom:14px}.sugg .card{background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 2px 10px rgba(0,0,0,.05)}.sugg h3{margin:0 0 8px;color:var(--g2);font-size:17px}
 td.pick{cursor:pointer}td.pick:hover{background:#f0fdf4}td.pick small{display:block;color:var(--mut);font-style:italic}
 .xg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}.yn{display:flex;gap:4px}.yn button{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:3px 8px;font:700 13px inherit;font-family:inherit;cursor:pointer}.yn button.y.on{background:#15803d;color:#fff;border-color:#15803d}.yn button.n.on{background:#dc2626;color:#fff;border-color:#dc2626}
 .lb{display:block;font-weight:700;font-size:14px;margin-top:8px}.lb textarea{width:100%;border:1.5px solid #d1d5db;border-radius:10px;padding:7px 9px;font:15px inherit;font-family:inherit;margin-top:3px}
@@ -108,10 +108,10 @@ table.bd{width:100%;border-collapse:collapse;font-size:14.5px}table.bd td,table.
   <div id="pick" class="task" style="text-align:center;border-left-color:#f59e0b;font-size:18px">👆 Chọn <b>nhóm</b> và <b>problem</b> ở trên – bảng <b>Suggested ideas</b> và <b>Useful expressions</b> sẽ hiện ra để các nhóm viết.</div>
   <div id="work" class="hide">
   <div class="sugg" id="sugg">
-    <div class="card"><h3 id="sgT">📋 Suggested ideas for problems and solutions</h3><p class="small" style="margin:0 0 6px;color:var(--mut)">Bấm vào một ý để chèn vào bài (ô Problems / Solutions).</p><table class="ue" id="sgTb"></table></div>
+    <div class="card"><h3 id="sgT">📋 Suggested ideas for problems and solutions</h3><p class="small" style="margin:0 0 6px;color:var(--mut)">Đọc các ý gợi ý để tham khảo, rồi <b>tự viết lại bằng câu của em</b> vào poster.</p><table class="ue" id="sgTb"></table></div>
     <div class="card"><h3>🗂 Useful expressions</h3><table class="ue"><tr><th>Function</th><th>Linking word + Structure</th></tr>
-      <tr><td><b>Giving problems</b></td><td><button class="chip ue" data-ue="p0">Firstly, there is a problem with …</button><br><button class="chip ue" data-ue="p1">Secondly, the problem is that …</button><br><button class="chip ue" data-ue="p2">In addition, many students/people …</button></td></tr>
-      <tr><td><b>Giving solutions</b></td><td><button class="chip ue" data-ue="s0">First, we should …</button><br><button class="chip ue" data-ue="s1">Next, we can …</button><br><button class="chip ue" data-ue="s2">Finally, one solution is to …</button></td></tr></table></div>
+      <tr><td><b>Giving problems</b></td><td>Firstly, there is a problem with …<br>Secondly, the problem is that …<br>In addition, many students/people …</td></tr>
+      <tr><td><b>Giving solutions</b></td><td>First, we should …<br>Next, we can …<br>Finally, one solution is to …</td></tr></table></div>
   </div>
   <div class="grid">
     <section>
@@ -120,10 +120,8 @@ table.bd{width:100%;border-collapse:collapse;font-size:14.5px}table.bd td,table.
         <div class="meta"><span>Conducted by group <span id="gNo">1</span></span><span id="scBy">Scored by group ____</span></div>
         <div class="sec"><h4>INTRODUCTION</h4><textarea id="intro" rows="2"></textarea></div>
         <div class="sec"><h4>– PROBLEMS</h4>
-          <div class="chips" id="ueP"></div>
           <textarea id="probs" rows="5" placeholder="Firstly, there is a problem with … Secondly, the problem is that …"></textarea></div>
         <div class="sec"><h4>– SOLUTIONS</h4>
-          <div class="chips" id="ueS"></div>
           <textarea id="sols" rows="5" placeholder="First, we should … Next, we can … Finally, one solution is to …"></textarea></div>
         <div class="sec"><h4>CONCLUSION</h4><textarea id="conc" rows="3"></textarea></div>
       </div>
@@ -144,7 +142,7 @@ table.bd{width:100%;border-collapse:collapse;font-size:14.5px}table.bd td,table.
         <div style="margin-top:8px">Số từ: <span class="wc" id="wc">0</span> <small style="color:var(--mut)">(checklist: khoảng 80–100 từ)</small></div>
       </div>
       <div class="card">
-        <h3>🌿 Green vocabulary <small style="color:var(--mut);font-weight:400">– bấm để chèn</small></h3>
+        <h3>🌿 Green vocabulary <small style="color:var(--mut);font-weight:400">– tham khảo</small></h3>
         <div id="ib"></div>
       </div>
     </aside>
@@ -232,10 +230,6 @@ function insertAt(ta,txt){
   ta.value=pre+sep+txt+v.slice(s); var pos=(pre+sep+txt).length; ta.focus(); try{ta.setSelectionRange(pos,pos)}catch(e){}
   ta.dispatchEvent(new Event('input'));
 }
-$('#ueP').innerHTML=UEP.map(function(x){return '<button class="chip ue">'+x.trim()+' …</button>'}).join('');
-$('#ueS').innerHTML=UES.map(function(x){return '<button class="chip ue">'+x.trim()+' …</button>'}).join('');
-$$('#ueP .chip').forEach(function(c,i){c.onclick=function(){insertAt($('#probs'),UEP[i])}});
-$$('#ueS .chip').forEach(function(c,i){c.onclick=function(){insertAt($('#sols'),UES[i])}});
 
 function lowFirst(s){return s.charAt(0).toLowerCase()+s.slice(1)}
 function addProb(sx){var ta=$('#probs'),v=ta.value.trim();
@@ -251,15 +245,11 @@ function addSol(t){var tb=$('#sols'),w=tb.value.trim();
 function drawSugg(){var p=P[st.p],n=Math.max(p.probs.length,p.sols.length),h='<tr><th>Problems</th><th>Solutions</th></tr>';
   $('#sgT').textContent='📋 Suggested ideas – Problem: '+p.name;
   for(var i=0;i<n;i++){var a=p.probs[i],b=p.sols[i];
-    h+='<tr><td'+(a?' class="pick" data-pp="'+i+'"':'')+'>'+(a?(i+1)+'. '+a[0]+'<small>'+a[1]+'</small>':'')+'</td><td'+(b?' class="pick" data-ss="'+i+'"':'')+'>'+(b?'abcdefgh'[i]+'. … '+b[0]+'<small>'+b[1]+'</small>':'')+'</td></tr>';}
+    h+='<tr><td>'+(a?(i+1)+'. '+a[0]+'<small>'+a[1]+'</small>':'')+'</td><td>'+(b?'abcdefgh'[i]+'. … '+b[0]+'<small>'+b[1]+'</small>':'')+'</td></tr>';}
   $('#sgTb').innerHTML=h;
-  $$('#sgTb [data-pp]').forEach(function(td){td.onclick=function(){addProb(p.probs[+td.dataset.pp][0])}});
-  $$('#sgTb [data-ss]').forEach(function(td){td.onclick=function(){addSol(p.sols[+td.dataset.ss][0])}});
-  $('#ib').innerHTML=VOC.map(function(x,i){return '<button class="idea" data-i="'+i+'"><b>'+x[0]+'</b><small>'+x[1]+'</small></button>'}).join('');
-  $$('#ib .idea').forEach(function(b){b.onclick=function(){var a=lastTa||$('#sols');insertAt(a,VOC[+b.dataset.i][0].split(' / ')[0]+' ')}});
+  $('#ib').innerHTML=VOC.map(function(x,i){return '<div class="idea"><b>'+x[0]+'</b><small>'+x[1]+'</small></div>'}).join('');
 }
 var lastTa=null;['probs','sols','intro','conc'].forEach(function(k){$('#'+k).addEventListener('focus',function(){lastTa=this})});
-$$('[data-ue]').forEach(function(c){c.onclick=function(){var k=c.dataset.ue;insertAt(k[0]==='p'?$('#probs'):$('#sols'),(k[0]==='p'?UEP:UES)[+k[1]])}});
 function report(){var d=cur();return 'Introduction\n'+d.intro.trim()+'\n\nProblems\n'+d.probs.trim()+'\n\nSolutions\n'+d.sols.trim()+'\n\nConclusion\n'+d.conc.trim()}
 function body(){var d=cur();return [d.intro,d.probs,d.sols,d.conc].join(' ')}
 function words(s){return (s.match(/[A-Za-z0-9’'\-]+/g)||[]).length}
@@ -293,6 +283,7 @@ function load(){
   ['intro','probs','sols','conc'].forEach(function(k){$('#'+k).value=d[k]});
   drawSugg(); paint(); drawX();
 }
+['probs','sols'].forEach(function(k){$('#'+k).addEventListener('paste',function(e){e.preventDefault();alert('Em hãy tự gõ câu của mình nhé – không dán (paste) chữ.')})});
 ['intro','probs','sols','conc'].forEach(function(k){$('#'+k).addEventListener('input',function(){cur()[k]=this.value;save();paint();drawX()})});
 
 /* đồng hồ */

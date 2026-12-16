@@ -53,7 +53,7 @@ header.hero:after{content:"🌳";position:absolute;right:18px;bottom:-14px;font-
 .side h3{margin:0 0 8px;font-size:16px;color:var(--g2)}
 .idea{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px;margin:5px 0;font:14.5px/1.4 inherit;font-family:inherit;cursor:pointer}
 .idea:hover{border-color:var(--g);background:#f0fdf4}
-.idea small{display:block;color:var(--mut);font-style:italic}
+.idea small{display:block;color:var(--mut);font-style:italic}.idea small:before{content:'('}.idea small:after{content:')'}
 .tabs{display:flex;gap:6px;margin-bottom:8px}
 .tabs button{flex:1}
 table.ck{width:100%;border-collapse:collapse;font-size:14.5px}
@@ -78,7 +78,7 @@ footer{text-align:center;font-size:12.5px;color:#6b7280;padding:20px 10px}
 .show .sec p{margin:.2em 0;white-space:pre-wrap}
 .show .x{position:fixed;right:16px;top:12px}
 .sugg,#ib{-webkit-user-select:none;user-select:none}.idea{cursor:default}.sugg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-bottom:14px}.sugg .card{background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 2px 10px rgba(0,0,0,.05)}.sugg h3{margin:0 0 8px;color:var(--g2);font-size:17px}
-td.pick{cursor:pointer}td.pick:hover{background:#f0fdf4}td.pick small{display:block;color:var(--mut);font-style:italic}
+td.pick{cursor:pointer}td.pick:hover{background:#f0fdf4}td.pick small,#sgTb td small{display:block;color:var(--mut);font-style:italic;margin-top:3px}
 .xg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}.yn{display:flex;gap:4px}.yn button{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:3px 8px;font:700 13px inherit;font-family:inherit;cursor:pointer}.yn button.y.on{background:#15803d;color:#fff;border-color:#15803d}.yn button.n.on{background:#dc2626;color:#fff;border-color:#dc2626}
 .lb{display:block;font-weight:700;font-size:14px;margin-top:8px}.lb textarea{width:100%;border:1.5px solid #d1d5db;border-radius:10px;padding:7px 9px;font:15px inherit;font-family:inherit;margin-top:3px}
 .hint{font-size:12px;color:var(--mut)}
@@ -242,10 +242,11 @@ function addSol(t){var tb=$('#sols'),w=tb.value.trim();
   if(/(should|can|is to|propose the following solutions\.)\s*$/i.test(w)) {}
   else if(!w) t='First, we should '+t; else t=(sentences(w)===1?'Next, we can ':sentences(w)===2?'Finally, one solution is to ':'We can also ')+t;
   insertAt(tb,t+' ');}
+function vi(t){t=t.replace(/\.\s*$/,'');return t.charAt(0).toUpperCase()+t.slice(1)}
 function drawSugg(){var p=P[st.p],n=Math.max(p.probs.length,p.sols.length),h='<tr><th>Problems</th><th>Solutions</th></tr>';
   $('#sgT').textContent='📋 Suggested ideas – Problem: '+p.name;
   for(var i=0;i<n;i++){var a=p.probs[i],b=p.sols[i];
-    h+='<tr><td>'+(a?(i+1)+'. '+a[0]+'<small>'+a[1]+'</small>':'')+'</td><td>'+(b?'abcdefgh'[i]+'. … '+b[0]+'<small>'+b[1]+'</small>':'')+'</td></tr>';}
+    h+='<tr><td>'+(a?(i+1)+'. '+a[0]+'<small>('+vi(a[1])+')</small>':'')+'</td><td>'+(b?'abcdefgh'[i]+'. … '+b[0]+'<small>('+vi(b[1])+')</small>':'')+'</td></tr>';}
   $('#sgTb').innerHTML=h;
   $('#ib').innerHTML=VOC.map(function(x,i){return '<div class="idea"><b>'+x[0]+'</b><small>'+x[1]+'</small></div>'}).join('');
 }

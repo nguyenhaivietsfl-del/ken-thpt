@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GV – Green Living Report Contest</title>
+<style>
+:root{--g:#15803d;--g2:#166534;--gs:#dcfce7;--pk:#be185d;--pks:#fce7f3;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#f4faf3;color:var(--ink);line-height:1.5}
+.wrap{max-width:1280px;margin:0 auto;padding:14px 14px 40px}
+header{background:linear-gradient(135deg,#14532d,#15803d 55%,#65a30d);color:#fff;border-radius:20px;padding:16px 22px}
+header .sc{font-size:13px;letter-spacing:.12em;font-weight:700;opacity:.9}header h1{margin:4px 0 0;font-size:clamp(22px,3.6vw,36px);font-weight:900}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.btn.pri{background:var(--g);border-color:var(--g);color:#fff}.btn.sm{padding:4px 10px;font-size:14px}
+input.in{padding:8px 10px;border:1.5px solid #d1d5db;border-radius:10px;font:inherit;text-transform:uppercase;width:140px}
+table.bd{width:100%;border-collapse:collapse;font-size:14.5px}table.bd th,table.bd td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}table.bd th{background:#f0fdf4}
+.ok{color:#15803d;font-weight:800}.no{color:#b91c1c;font-weight:800}.mut{color:var(--mut)}
+.posters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.poster{border-radius:18px;padding:14px;background:var(--gs);border:2px solid #86efac}.poster.tj{background:var(--pks);border-color:#f9a8d4}
+.poster h2{margin:0;text-align:center;font-size:26px;font-family:Georgia,serif;font-style:italic;color:var(--g2)}.poster.tj h2{color:var(--pk)}
+.meta{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin:4px 2px 8px}
+.sec{background:rgba(255,255,255,.88);border:2px dashed #9ca3af;border-radius:12px;padding:8px 10px;margin:8px 0}.sec h4{margin:0 0 4px;font-size:13px;letter-spacing:.06em}.sec p{margin:0;white-space:pre-wrap}
+.empty{border:2px dashed #d1d5db;border-radius:18px;padding:30px;text-align:center;color:var(--mut)}
+.show{position:fixed;inset:0;background:#fff;z-index:50;overflow:auto;padding:3vh 4vw}.show .poster{max-width:1100px;margin:0 auto;font-size:clamp(20px,2.3vw,30px)}.show .poster h2{font-size:clamp(34px,4vw,56px)}.show .x{position:fixed;right:16px;top:12px}
+.vote{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.vote div{border:2px solid var(--line);border-radius:14px;text-align:center;padding:8px}.vote b{display:block;font-size:30px;color:var(--g2)}
+#login{max-width:420px;margin:40px auto}
+.hide{display:none!important}
+@media(max-width:900px){.posters{grid-template-columns:1fr}.vote{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="sc">SCHOOL OF FOREIGN LANGUAGES · TRANG GIÁO VIÊN</div><h1>GREEN LIVING REPORT CONTEST</h1></header>
+
+  <div class="card" id="login"><h3 style="margin-top:0">🔒 Đăng nhập giáo viên</h3><div class="bar"><input type="password" id="pw" class="in" style="text-transform:none;width:200px" placeholder="Mật khẩu"><button class="btn pri" id="go">Vào</button></div><div id="err" class="no" style="margin-top:6px"></div></div>
+
+  <div id="main" class="hide">
+    <div class="card"><div class="bar"><b>Mã lớp:</b><input id="cls" class="in" placeholder="VD: K20A"><button class="btn pri" id="load">⟳ Tải bài các nhóm</button><label class="mut"><input type="checkbox" id="auto" checked> tự cập nhật 20 giây/lần</label><span id="st" class="mut"></span></div>
+      <p class="mut" style="margin:6px 0 0">Học sinh nhập cùng <b>Mã lớp</b> này ở trang làm bài và bấm <b>📤 Nộp bài cho giáo viên</b>. Kết quả chấm chéo cũng tự gửi về đây.</p></div>
+
+    <div class="card"><h3 style="margin:0 0 8px;color:var(--g2)">📊 Bảng tổng hợp các nhóm</h3><div id="sum"></div></div>
+    <h3 style="color:var(--g2)">🖼 Poster các nhóm</h3>
+    <div class="posters" id="posters"></div>
+    <div class="card"><h3 style="margin:0 0 8px;color:#92400e">🏆 Bình chọn bài báo cáo ấn tượng nhất</h3><div class="vote" id="vote"></div><div class="bar" style="margin-top:8px"><button class="btn sm" id="vReset">↺ Xoá phiếu</button></div></div>
+  </div>
+</div>
+<script>
+(function(){
+var TRACK='https://script.google.com/macros/s/AKfycbwSvwZlCAAX-jzfQi1T3S18JYqoJpKCWSIbtofR8sdUM1_dNZVttEu3EOKJo_Xx5BGQtw/exec';
+var PWH='0e44db43e4';
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+function esc(s){return String(s==null?'':s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function sha(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(b){return [].map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')})}
+var GREEN=['public transport','recycl','compost','automatic','cycl','bicycle','bike','walk','exhaust','fume','emission','eco-friendly','environment','pollution','pollute','green','clean','tree','carpool','school bus','bus','smoke','trash bin','rubbish','waste','energy','fresh air','sustainab','dust','traffic','reduce'];
+var UE=['firstly, there is a problem with','secondly, the problem is that','in addition, many','first, we should','next, we can','finally, one solution is to','to solve this problem'];
+function words(s){return (String(s).match(/[A-Za-z0-9’'\-]+/g)||[]).length}
+function sentences(s){return (String(s).match(/[^.!?]+[.!?]+/g)||[]).filter(function(x){return words(x)>=4}).length}
+function auto(r){var t=[r.intro,r.probs,r.sols,r.conc].join(' '),low=t.toLowerCase(),n=words(t);
+  return [!!(r.intro&&r.probs&&r.sols&&r.conc),sentences(r.probs)>=2&&sentences(r.sols)>=2,n>=80&&n<=120,GREEN.filter(function(w){return low.indexOf(w)>-1}).length>=3,UE.filter(function(w){return low.indexOf(w)>-1}).length>=3]}
+function cls(){return String($('#cls').value||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'')}
+function load1(email){return fetch(TRACK,{method:'POST',body:JSON.stringify({action:'acct_load',app:'green-report',email:email}),headers:{'Content-Type':'text/plain;charset=utf-8'},redirect:'follow'}).then(function(r){return r.json()}).then(function(r){if(!r||!r.ok||!r.found)return null;try{return JSON.parse((r.data||{}).glrc)}catch(e){return null}}).catch(function(){return null})}
+var R={},S={};
+function poster(r,s){return '<div class="poster '+r.p+'"><h2>'+esc(r.name)+'</h2><div class="meta"><span>Conducted by group '+r.g+'</span><span>Scored by group '+(s?s.by+' · '+s.score+'/10':'____')+'</span></div>'+
+  [['INTRODUCTION',r.intro],['– PROBLEMS',r.probs],['– SOLUTIONS',r.sols],['CONCLUSION',r.conc]].map(function(x){return '<div class="sec"><h4>'+x[0]+'</h4><p>'+esc(x[1])+'</p></div>'}).join('')+
+  (s&&(s.good||s.fix)?'<div class="sec" style="border-color:#7c3aed"><h4>PEER FEEDBACK – Group '+s.by+'</h4><p>👍 '+esc(s.good)+'<br>✏️ '+esc(s.fix)+'</p></div>':'')+'</div>'}
+function draw(){
+  var h='<table class="bd"><tr><th>Nhóm</th><th>Problem</th><th>Số từ</th><th>Máy chấm (5 tiêu chí)</th><th>Nhóm chấm</th><th>Điểm chấm chéo</th><th>👍 Điểm tốt</th><th>✏️ Cần sửa</th><th>Nộp lúc</th></tr>';
+  [1,2,3,4].forEach(function(g){var r=R[g],s=S[g];
+    if(!r){h+='<tr><td><b>Group '+g+'</b></td><td colspan="8" class="mut">Chưa nộp bài</td></tr>';return}
+    var a=auto(r);h+='<tr><td><b>Group '+g+'</b></td><td>'+esc(r.name)+'</td><td>'+r.words+'</td><td>'+a.map(function(x,i){return '<span class="'+(x?'ok':'no')+'">'+(i+1)+(x?'✓':'✗')+'</span>'}).join(' ')+'</td><td>'+(s?'Group '+s.by:'–')+'</td><td>'+(s?'<b>'+s.score+'/10</b>':'–')+'</td><td>'+esc(s&&s.good||'')+'</td><td>'+esc(s&&s.fix||'')+'</td><td class="mut">'+(r.at?new Date(r.at).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}):'')+'</td></tr>'});
+  $('#sum').innerHTML=h+'</table>';
+  $('#posters').innerHTML=[1,2,3,4].map(function(g){return R[g]?'<div>'+poster(R[g],S[g])+'<div class="bar" style="margin-top:6px"><button class="btn sm pri" data-show="'+g+'">🖥 Trình chiếu poster Group '+g+'</button></div></div>':'<div class="empty">Group '+g+'<br>chưa nộp bài</div>'}).join('');
+  $$('[data-show]').forEach(function(b){b.onclick=function(){var g=+b.dataset.show,z=document.createElement('div');z.className='show';z.innerHTML='<button class="btn x">✕ Đóng</button>'+poster(R[g],S[g]);document.body.appendChild(z);z.querySelector('.x').onclick=function(){z.remove()};try{z.requestFullscreen&&z.requestFullscreen()}catch(e){}}});
+}
+var busy=false;
+function loadAll(){if(!cls()){$('#st').textContent='Nhập Mã lớp trước.';return}if(busy)return;busy=true;$('#st').textContent='⏳ Đang tải…';
+  try{localStorage.setItem('glrc_gv_cls',cls())}catch(e){}
+  var c=cls().toLowerCase(),jobs=[];
+  [1,2,3,4].forEach(function(g){jobs.push(load1('glrc-'+c+'-g'+g+'@ken.class').then(function(r){R[g]=r}));jobs.push(load1('glrc-'+c+'-g'+g+'-score@ken.class').then(function(s){S[g]=s}))});
+  Promise.all(jobs).then(function(){busy=false;draw();$('#st').textContent='Cập nhật lúc '+new Date().toLocaleTimeString('vi-VN')})}
+setInterval(function(){if($('#auto').checked&&!$('#main').classList.contains('hide')&&!document.querySelector('.show'))loadAll()},20000);
+var V=[0,0,0,0];try{V=JSON.parse(localStorage.getItem('glrc_gv_vote')||'[0,0,0,0]')}catch(e){}
+function drawV(){$('#vote').innerHTML=V.map(function(v,i){return '<div>Group '+(i+1)+'<b>'+v+'</b><button class="btn sm" data-v="'+i+'" data-d="-1">−</button> <button class="btn sm pri" data-v="'+i+'" data-d="1">+</button></div>'}).join('');
+  $$('#vote [data-v]').forEach(function(b){b.onclick=function(){V[+b.dataset.v]=Math.max(0,V[+b.dataset.v]+ +b.dataset.d);try{localStorage.setItem('glrc_gv_vote',JSON.stringify(V))}catch(e){}drawV()}})}
+$('#vReset').onclick=function(){V=[0,0,0,0];try{localStorage.setItem('glrc_gv_vote','[0,0,0,0]')}catch(e){}drawV()};
+function enter(){$('#login').classList.add('hide');$('#main').classList.remove('hide');try{$('#cls').value=localStorage.getItem('glrc_gv_cls')||''}catch(e){}drawV();draw();if(cls())loadAll()}
+function tryPw(pw){return sha('glrc|'+pw).then(function(h){return h.slice(0,10)===PWH})}
+$('#go').onclick=function(){var pw=$('#pw').value;tryPw(pw).then(function(ok){if(!ok){$('#err').textContent='Sai mật khẩu.';return}try{localStorage.setItem('glrc_gv_ok','1')}catch(e){}enter()})};
+$('#pw').onkeydown=function(e){if(e.key==='Enter')$('#go').click()};
+$('#load').onclick=loadAll; $('#cls').onkeydown=function(e){if(e.key==='Enter')loadAll()};
+try{if(localStorage.getItem('glrc_gv_ok')==='1')enter()}catch(e){}
+})();
+</script>
+<p style="text-align:center;font-size:12.5px;color:#6b7280">Created by <b>Nguyen Hai Viet</b> – Lecturer at School of Foreign Languages, Thai Nguyen University</p>
+</body>
+</html>

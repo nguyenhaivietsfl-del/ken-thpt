@@ -105,7 +105,7 @@ body.bigtxt .qt,body.bigtxt .opt,body.bigtxt .psg,body.bigtxt .instr{font-size:2
 <script src="data/dang/meta.js?v=20261211" onerror="window.DGMETA=null"></script>
 <script>
 /* ===================== TIỆN ÍCH ===================== */
-var V = '20261217p';
+var V = '20261217q';
 var app = document.getElementById('app');
 function $(s, r) { return (r || document).querySelector(s); }
 function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -136,7 +136,7 @@ var student = LSget('kth_student', null), S = null, view = LSget('kth_view', { t
 function sk() { return 'kth_state_' + String((student && student.sid) || 'guest').toLowerCase(); }
 function loadState() { var d = LSget(sk(), null) || {}; d.ex = d.ex || {}; d.days = d.days || {}; S = { data: d, save: function () { LSset(sk(), S.data); } }; }
 function day() { var t = today(); S.data.days[t] = S.data.days[t] || {}; return S.data.days[t]; }
-function saveView() { LSset('kth_view', { tab: view.tab, book: view.book }); }
+function saveView() { LSset('kth_view', { tab: view.tab, book: view.book, mode: view.mode }); }
 function updateWho() { $('#who').innerHTML = student ? esc(student.name) + '<br><span style="opacity:.85">' + esc(student.cls || '') + (student.email ? ' · ' + esc(student.email) : '') + '</span>' : ''; }
 function renderLogin() {
   var st = student || {};
@@ -218,9 +218,10 @@ function renderUnit() {
     if (view.d) return renderDay(g, b, u, U);
     var h = '<div class="card"><div class="hd"><button class="btn ghost" id="bk">← Lớp ' + g + '</button><h2>' + BOOK[b].icon + ' Unit ' + u + ': ' + esc(titleCase(U.t)) + '</h2><span class="pill' + (b === 'h' ? ' hw' : '') + '">' + BOOK[b].short + ' · Lớp ' + g + '</span></div>' +
       '<p class="muted small" style="margin-bottom:0">15 ngày học trong 3 tuần (thứ Hai → thứ Sáu). Bấm thẳng vào tên bài để làm; <b>tr.</b> = số trang trong sách ' + BOOK[b].name + '. Bấm tiêu đề ngày để xem cả ngày; ô ngày chuyển <b style="color:#15803d">xanh</b> khi làm xong.</p>' +
-      '<div class="row" style="margin-top:10px"><button class="btn" id="lf">📚 Lý thuyết Unit ' + u + ' (từ vựng · cấu trúc · ngữ pháp)</button></div>';
+      '<div class="row" style="margin-top:10px"><button class="btn" id="lf">📚 Lý thuyết Unit ' + u + ' (từ vựng · cấu trúc · ngữ pháp)</button><span style="flex:1"></span><div class="seg" style="display:flex;gap:6px"><button class="btn' + (view.mode === 'type' ? ' ghost' : ' pri') + '" id="mDay">📅 Theo ngày</button><button class="btn' + (view.mode === 'type' ? ' pri' : ' ghost') + '" id="mType">🧩 Theo dạng bài</button></div></div>';
+    if (view.mode === 'type') h += typeGrid(g, b, u, U);
     var nextDay = 0;
-    for (var w = 0; w < 3; w++) {
+    for (var w = 0; w < (view.mode === 'type' ? 0 : 3); w++) {
       h += '<div class="wk">Tuần ' + (w + 1) + '</div><div class="days cards">';
       for (var i = 1; i <= 5; i++) {
         var di = w * 5 + i; if (di > U.days.length) break;
@@ -238,8 +239,11 @@ function renderUnit() {
     tb.innerHTML = h + '</div>';
     $('#bk').onclick = function () { view.u = null; renderHome(); };
     $('#lf').onclick = function () { renderTheory(g, b, u, U); };
+    $('#mDay').onclick = function () { view.mode = 'day'; saveView(); renderHome(); };
+    $('#mType').onclick = function () { view.mode = 'type'; saveView(); renderHome(); };
+    $$('.tit').forEach(function (x) { x.onclick = function () { openByPart(g, b, u, U, x.dataset.p, +x.dataset.k); }; });
     $$('.dhd').forEach(function (x) { x.onclick = function () { view.d = +x.dataset.d; renderHome(); }; });
-    $$('.dit').forEach(function (x) { x.onclick = function () { openEx(g, b, u, U, +x.dataset.d, +x.dataset.i, function () { renderHome(); }); }; });
+    $$('.dit:not(.tit)').forEach(function (x) { x.onclick = function () { openEx(g, b, u, U, +x.dataset.d, +x.dataset.i, function () { renderHome(); }); }; });
   }, function () { tb.innerHTML = '<div class="card">Không tải được dữ liệu – kiểm tra mạng rồi tải lại trang.</div>'; });
 }
 function renderDay(g, b, u, U) {
@@ -258,6 +262,24 @@ function renderDay(g, b, u, U) {
   if ($('#nx')) $('#nx').onclick = function () { view.d = di + 1; renderHome(); };
   $('#lf').onclick = function () { renderTheory(g, b, u, U); };
   $$('.exb').forEach(function (x) { x.onclick = function () { openEx(g, b, u, U, di, +x.dataset.i); }; });
+}
+/* ---- chế độ "theo dạng bài": gom bài của Unit theo từng phần trong sách ---- */
+function typeGrid(g, b, u, U) {
+  var h = '<p class="muted small" style="margin:12px 0 0">Bài được xếp theo từng phần (dạng bài) đúng thứ tự trong sách ' + BOOK[b].name + '. Bấm vào bài để làm; tiến độ vẫn tính chung với lịch học theo ngày.</p><div class="days cards" style="margin-top:10px">';
+  Object.keys(U.P).sort().forEach(function (p) {
+    var L = U.P[p].ex, done = 0, first = L.length ? pgOf(g, b, u, p, L[0].n) : null;
+    var items = L.map(function (E, k) {
+      var r = rec(exKey(g + b + u, p, E.n)), pg = pgOf(g, b, u, p, E.n); if (r && (r.open || r.best >= PASS)) done++;
+      return '<button class="dit tit" data-p="' + p + '" data-k="' + k + '"><span>' + (r ? (r.open || r.best >= PASS ? '✅' : '🔁') : '▫️') + '</span><span class="t">Exercise ' + E.n + (r && !r.open ? ' <span class="muted">(' + r.best + '%)</span>' : '') + '</span>' + (pg ? '<span class="pg">tr. ' + pg + '</span>' : '') + '</button>';
+    }).join('');
+    h += '<div class="dcard' + (done === L.length && L.length ? ' done' : done ? ' part' : '') + '"><div class="dhd" style="cursor:default"><b>' + pName(U, p) + '</b><span class="small">' + done + '/' + L.length + '</span></div><div class="small muted">Part ' + p + (first ? ' · từ trang ' + first : '') + '</div>' + items + '</div>';
+  });
+  return h + '</div>';
+}
+function openByPart(g, b, u, U, p, k) {
+  for (var d = 0; d < U.days.length; d++) for (var i = 0; i < U.days[d].length; i++) if (U.days[d][i][0] === p && U.days[d][i][1] === k) return openEx(g, b, u, U, d + 1, i, function () { renderHome(); });
+  var E = U.P[p].ex[k], pg = pgOf(g, b, u, p, E.n);
+  startEx({ src: g + b + u, key: exKey(g + b + u, p, E.n), E: E, title: 'Lớp ' + g + ' ' + BOOK[b].short + ' · Unit ' + u + ' · ' + pShort(U, p) + ' Ex ' + E.n + (pg ? ' · trang ' + pg : ''), label: pName(U, p) + ' – Exercise ' + E.n + (pg ? ' (trang ' + pg + ')' : ''), back: function () { renderHome(); }, onDone: function () {} });
 }
 function openEx(g, b, u, U, di, i, back) {
   var it = (U.days[di - 1] || [])[i], E = U.P[it[0]].ex[it[1]], p = pgOf(g, b, u, it[0], E.n);
@@ -368,8 +390,7 @@ function renderCD(t, c) {
     tb.innerHTML = h + '</div>';
     $('#bk').onclick = function () { view.cd = null; renderHome(); };
     if ($('#th')) $('#th').onclick = function () { showTh(c, C); };
-    $$('.dhd').forEach(function (x) { x.onclick = function () { view.d = +x.dataset.d; renderHome(); }; });
-    $$('.dit').forEach(function (x) { x.onclick = function () { openEx(g, b, u, U, +x.dataset.d, +x.dataset.i, function () { renderHome(); }); }; });
+    $$('.dy').forEach(function (x) { x.onclick = function () { view.d = +x.dataset.d; renderHome(); }; });
   }, function () { tb.innerHTML = '<div class="card">Không tải được dữ liệu – kiểm tra mạng rồi tải lại trang.</div>'; });
 }
 function showTh(c, C) {

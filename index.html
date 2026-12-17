@@ -105,7 +105,7 @@ body.bigtxt .qt,body.bigtxt .opt,body.bigtxt .psg,body.bigtxt .instr{font-size:2
 <script src="data/dang/meta.js?v=20261211" onerror="window.DGMETA=null"></script>
 <script>
 /* ===================== TIỆN ÍCH ===================== */
-var V = '20261217q';
+var V = '20261217r';
 var app = document.getElementById('app');
 function $(s, r) { return (r || document).querySelector(s); }
 function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -277,13 +277,22 @@ function typeGrid(g, b, u, U) {
   return h + '</div>';
 }
 function openByPart(g, b, u, U, p, k) {
+  var flat = []; Object.keys(U.P).sort().forEach(function (pp) { U.P[pp].ex.forEach(function (e, kk) { flat.push([pp, kk]); }); });
+  var pos = -1; flat.forEach(function (x, j) { if (x[0] === p && x[1] === k) pos = j; });
+  var lab = function (x) { return pShort(U, x[0]) + ' Ex ' + U.P[x[0]].ex[x[1]].n; };
+  var nav = { prev: pos > 0 ? { label: lab(flat[pos - 1]), go: function () { openByPart(g, b, u, U, flat[pos - 1][0], flat[pos - 1][1]); } } : null, next: pos >= 0 && pos < flat.length - 1 ? { label: lab(flat[pos + 1]), go: function () { openByPart(g, b, u, U, flat[pos + 1][0], flat[pos + 1][1]); } } : null };
+  if (window.TEACH) { var E0 = U.P[p].ex[k], pg0 = pgOf(g, b, u, p, E0.n); return startEx({ nav: nav, src: g + b + u, key: exKey(g + b + u, p, E0.n), E: E0, title: 'Lớp ' + g + ' ' + BOOK[b].short + ' · Unit ' + u + ' · ' + pShort(U, p) + ' Ex ' + E0.n + (pg0 ? ' · trang ' + pg0 : ''), label: pName(U, p) + ' – Exercise ' + E0.n + (pg0 ? ' (trang ' + pg0 + ')' : ''), back: function () { renderHome(); }, onDone: function () {} }); }
   for (var d = 0; d < U.days.length; d++) for (var i = 0; i < U.days[d].length; i++) if (U.days[d][i][0] === p && U.days[d][i][1] === k) return openEx(g, b, u, U, d + 1, i, function () { renderHome(); });
   var E = U.P[p].ex[k], pg = pgOf(g, b, u, p, E.n);
   startEx({ src: g + b + u, key: exKey(g + b + u, p, E.n), E: E, title: 'Lớp ' + g + ' ' + BOOK[b].short + ' · Unit ' + u + ' · ' + pShort(U, p) + ' Ex ' + E.n + (pg ? ' · trang ' + pg : ''), label: pName(U, p) + ' – Exercise ' + E.n + (pg ? ' (trang ' + pg + ')' : ''), back: function () { renderHome(); }, onDone: function () {} });
 }
 function openEx(g, b, u, U, di, i, back) {
   var it = (U.days[di - 1] || [])[i], E = U.P[it[0]].ex[it[1]], p = pgOf(g, b, u, it[0], E.n);
-  startEx({ src: g + b + u, key: exKey(g + b + u, it[0], E.n), E: E, title: 'Lớp ' + g + ' ' + BOOK[b].short + ' · Unit ' + u + ' · Ngày ' + di + ' · ' + pShort(U, it[0]) + ' Ex ' + E.n + (p ? ' · trang ' + p : ''), label: pName(U, it[0]) + ' – Exercise ' + E.n + (p ? ' (trang ' + p + ')' : ''), back: function () { markProg(g, b, u, di, U); (back || renderHome)(); }, onDone: function () { markProg(g, b, u, di, U); } });
+  var flat = []; U.days.forEach(function (L, d) { L.forEach(function (x, k) { flat.push([d + 1, k]); }); });
+  var pos = -1; flat.forEach(function (x, k) { if (x[0] === di && x[1] === i) pos = k; });
+  var lab = function (x) { var t = U.days[x[0] - 1][x[1]], e = U.P[t[0]].ex[t[1]]; return 'Ngày ' + x[0] + ' · ' + pShort(U, t[0]) + ' Ex ' + e.n; };
+  var nav = { prev: pos > 0 ? { label: lab(flat[pos - 1]), go: function () { markProg(g, b, u, di, U); openEx(g, b, u, U, flat[pos - 1][0], flat[pos - 1][1], back); } } : null, next: pos >= 0 && pos < flat.length - 1 ? { label: lab(flat[pos + 1]), go: function () { markProg(g, b, u, di, U); openEx(g, b, u, U, flat[pos + 1][0], flat[pos + 1][1], back); } } : null };
+  startEx({ nav: nav, src: g + b + u, key: exKey(g + b + u, it[0], E.n), E: E, title: 'Lớp ' + g + ' ' + BOOK[b].short + ' · Unit ' + u + ' · Ngày ' + di + ' · ' + pShort(U, it[0]) + ' Ex ' + E.n + (p ? ' · trang ' + p : ''), label: pName(U, it[0]) + ' – Exercise ' + E.n + (p ? ' (trang ' + p + ')' : ''), back: function () { markProg(g, b, u, di, U); (back || renderHome)(); }, onDone: function () { markProg(g, b, u, di, U); } });
 }
 function renderTheory(g, b, u, U) {
   var go = function (LF) {
@@ -360,7 +369,12 @@ function renderCD(t, c) {
       if ($('#pv')) $('#pv').onclick = function () { view.d = di - 1; renderHome(); };
       if ($('#nx')) $('#nx').onclick = function () { view.d = di + 1; renderHome(); };
       if ($('#th')) $('#th').onclick = function () { showTh(c, C); };
-      $$('.exb').forEach(function (x) { x.onclick = function () { var E = C.ex[+x.dataset.j]; startEx({ src: c.id, key: exKey(c.id, 'x', E.n), E: E, title: c.name + ' · Ngày ' + di + ' · Bài ' + E.n, label: 'Bài ' + E.n, back: function () { mark(di); renderHome(); }, onDone: function () { mark(di); } }); }; });
+      var flatC = []; C.days.forEach(function (Ld, d) { Ld.forEach(function (j) { flatC.push([d + 1, j]); }); });
+      var openC = function (dd, j) { var E = C.ex[j], pos = -1; flatC.forEach(function (x, k) { if (x[0] === dd && x[1] === j) pos = k; });
+        var lab = function (x) { return 'Ngày ' + x[0] + ' · Bài ' + C.ex[x[1]].n; };
+        var nav = { prev: pos > 0 ? { label: lab(flatC[pos - 1]), go: function () { mark(dd); view.d = flatC[pos - 1][0]; openC(flatC[pos - 1][0], flatC[pos - 1][1]); } } : null, next: pos >= 0 && pos < flatC.length - 1 ? { label: lab(flatC[pos + 1]), go: function () { mark(dd); view.d = flatC[pos + 1][0]; openC(flatC[pos + 1][0], flatC[pos + 1][1]); } } : null };
+        startEx({ nav: nav, src: c.id, key: exKey(c.id, 'x', E.n), E: E, title: c.name + ' · Ngày ' + dd + ' · Bài ' + E.n, label: 'Bài ' + E.n, back: function () { mark(dd); renderHome(); }, onDone: function () { mark(dd); } }); };
+      $$('.exb').forEach(function (x) { x.onclick = function () { openC(di, +x.dataset.j); }; });
       return;
     }
     if (view.tm === 1) {
@@ -642,7 +656,7 @@ function tCheckGaps(reveal) {
 function teachEx() {
   var E = EX.E, t = $('#tm'); if (t) { t.textContent = '👩‍🏫 Giảng dạy'; t.style.fontSize = '14px'; }
   var bar = '<div class="card tbar"><b>👩‍🏫 Chế độ giảng dạy</b> – không tính giờ. Chọn đáp án là biết ngay đúng/sai; câu điền/viết bấm <b>✔ Kiểm tra</b>.<div class="row" style="margin-top:8px">' +
-    (E.ng ? '<button class="btn" id="tgap">✔ Kiểm tra các ô trống trong bài</button>' : '') + '<button class="btn" id="tall">👁 Hiện tất cả đáp án</button><button class="btn ghost" id="tbig">🔍 Chữ to</button></div></div>';
+    (E.ng ? '<button class="btn" id="tgap">✔ Kiểm tra các ô trống trong bài</button>' : '') + '<button class="btn" id="tall">👁 Hiện tất cả đáp án</button><button class="btn ghost" id="tbig">🔍 Chữ to</button>' + navBtns('t') + '</div></div>';
   var tb = $('.topbar'); if (tb) tb.insertAdjacentHTML('afterend', bar);
   $$('.q').forEach(function (qd) {
     var q = E.q[+qd.dataset.q]; if (!q) return;
@@ -653,7 +667,12 @@ function teachEx() {
   $('#tall').onclick = function () { if (E.ng) tCheckGaps(true); $$('.q').forEach(function (qd) { tCheckQ(qd, true); }); if (E.open) { var K = dec(E.K) || {}; if (!$('#tmodel')) $('#opn').insertAdjacentHTML('afterend', '<h3>📝 Bài mẫu / đáp án gợi ý</h3><div class="model" id="tmodel">' + esc((K.m || []).join('\n')) + '</div>'); } };
   $('#tbig').onclick = function () { document.body.classList.toggle('bigtxt'); };
   $('#quit').onclick = function () { EX = null; EX_O_BACK(); };
+  var sub = $('#sub'); if (sub) sub.insertAdjacentHTML('beforebegin', navBtns('b'));
+  bindNav();
 }
+/* nút chuyển bài trong chế độ giảng dạy */
+function navBtns(pfx) { var n = EX && EX.o && EX.o.nav; if (!n) return ''; return (n.prev ? '<button class="btn ghost nprev" title="' + esc(n.prev.label) + '">← Bài trước</button>' : '') + (n.next ? '<button class="btn pri nnext" title="' + esc(n.next.label) + '">Bài tiếp: ' + esc(n.next.label) + ' →</button>' : '<span class="small muted" style="align-self:center">🏁 Đây là bài cuối</span>'); }
+function bindNav() { var n = EX && EX.o && EX.o.nav; if (!n) return; $$('.nprev').forEach(function (b) { b.onclick = function () { EX = null; n.prev.go(); window.scrollTo(0, 0); }; }); $$('.nnext').forEach(function (b) { b.onclick = function () { EX = null; n.next.go(); window.scrollTo(0, 0); }; }); }
 var EX_O_BACK = function () { renderHome(); };
 
 /* ===================== BÀI ĐÃ LÀM ===================== */

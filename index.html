@@ -37,6 +37,16 @@ h1{font-size:22px;margin:0 0 6px}h2{font-size:19px;margin:0 0 8px}h3{font-size:1
 .days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 @media(max-width:560px){.days{grid-template-columns:repeat(3,1fr)}}
 .dy{border:1.5px solid #cbd5e1;background:#fff;border-radius:12px;padding:9px 6px;cursor:pointer;font-family:inherit;text-align:center;font-size:13px;color:inherit}
+.dcard{border:1.5px solid #cbd5e1;background:#fff;border-radius:12px;padding:8px;font-size:13px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.dcard.done{background:#ecfdf5;border-color:#86efac}.dcard.part{background:#fffbeb;border-color:#fcd34d}.dcard.today{box-shadow:0 0 0 3px rgba(37,99,235,.25);border-color:#2563eb}
+.dhd{display:flex;align-items:baseline;gap:6px;border:0;background:none;padding:2px 2px 4px;cursor:pointer;font-family:inherit;color:inherit;text-align:left;border-bottom:1px dashed #cbd5e1}
+.dhd b{font-size:15px}.dhd .small{margin-left:auto}
+.dit{display:flex;align-items:center;gap:5px;border:0;background:none;padding:4px 3px;border-radius:8px;cursor:pointer;font-family:inherit;color:inherit;text-align:left;font-size:12.5px;line-height:1.25}
+.dit:hover{background:#eff6ff}.dit .t{flex:1;min-width:0}.dit .pg{font-weight:800;color:#0f766e;white-space:nowrap;font-size:12px}
+.days.cards{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1000px){.days.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.days.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){.days.cards{grid-template-columns:1fr}}
 .dy b{display:block;font-size:15px}.dy.done{background:#ecfdf5;border-color:#86efac}.dy.part{background:#fffbeb;border-color:#fcd34d}.dy.today{box-shadow:0 0 0 3px rgba(37,99,235,.25);border-color:#2563eb}
 .exl{display:grid;gap:8px}
 .exb{display:flex;align-items:center;gap:10px;border:1.5px solid #cbd5e1;background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer;font-family:inherit;text-align:left;font-size:14.5px;color:inherit;width:100%}
@@ -95,7 +105,7 @@ body.bigtxt .qt,body.bigtxt .opt,body.bigtxt .psg,body.bigtxt .instr{font-size:2
 <script src="data/dang/meta.js?v=20261211" onerror="window.DGMETA=null"></script>
 <script>
 /* ===================== TIỆN ÍCH ===================== */
-var V = '20261211';
+var V = '20261217p';
 var app = document.getElementById('app');
 function $(s, r) { return (r || document).querySelector(s); }
 function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -151,7 +161,12 @@ function renderLogin() {
 }
 
 /* ===================== DỮ LIỆU ===================== */
-function needUnit(g, b, u) { var k = g + b + u; if (window.GSD && GSD[k]) return Promise.resolve(GSD[k]); return loadScript('data/gs/' + k + '.js?v=' + V).then(function () { return GSD[k]; }); }
+function needUnit(g, b, u) { var k = g + b + u; var pg = window.GSPG && GSPG[g] ? Promise.resolve() : loadScript('data/gs/pg' + g + '.js?v=' + V).catch(function () {}); if (window.GSD && GSD[k]) return pg.then(function () { return GSD[k]; }); return Promise.all([loadScript('data/gs/' + k + '.js?v=' + V), pg]).then(function () { return GSD[k]; }); }
+/* tên phần theo đúng sách của từng lớp (lớp 6–9 khác lớp 10–12) */
+function pName(U, p) { var n = (U && U.P && U.P[p] && U.P[p].name) || ''; if (!n) return PART[p] || p; var ic = /Listen/i.test(n) ? '🎧' : /Phonetic|Pronunc/i.test(n) ? '🔤' : /Vocab|Grammar/i.test(n) ? '📝' : /Notice|Advert/i.test(n) ? '📢' : /Cloze/i.test(n) ? '🧩' : /Order/i.test(n) ? '🔀' : /Reading/i.test(n) ? '📖' : /Writ/i.test(n) ? '✍️' : '📄'; return ic + ' ' + n; }
+function pShort(U, p) { return pName(U, p).replace(/^\S+ /, '').replace('Vocabulary and Grammar', 'Vocab & Grammar').replace('Vocabulary & Grammar', 'Vocab & Grammar').replace('Notices and Advertisements', 'Notices & Ads').replace('Reading Comprehension', 'Reading').replace('Sentence Ordering', 'Ordering'); }
+/* số trang trong giáo trình (Supplementary Materials / Homework Sheets) */
+function pgOf(g, b, u, part, n) { var x = window.GSPG && GSPG[g] && GSPG[g][b] && GSPG[g][b][u]; return x ? x[part + n] || null : null; }
 function needDang(id) { if (window.DGD && DGD[id]) return Promise.resolve(DGD[id]); return loadScript('data/dang/' + id + '.js?v=' + V).then(function () { return DGD[id]; }); }
 function exKey(src, a, b) { return src + '|' + a + '|' + b; }   /* ví dụ: 10s3|B|4  hoặc  tn-cloze1|d2|1 */
 function rec(k) { return S.data.ex[k] || null; }
@@ -202,23 +217,29 @@ function renderUnit() {
   needUnit(g, b, u).then(function (U) {
     if (view.d) return renderDay(g, b, u, U);
     var h = '<div class="card"><div class="hd"><button class="btn ghost" id="bk">← Lớp ' + g + '</button><h2>' + BOOK[b].icon + ' Unit ' + u + ': ' + esc(titleCase(U.t)) + '</h2><span class="pill' + (b === 'h' ? ' hw' : '') + '">' + BOOK[b].short + ' · Lớp ' + g + '</span></div>' +
-      '<p class="muted small" style="margin-bottom:0">15 ngày học trong 3 tuần (thứ Hai → thứ Sáu). Mỗi ngày làm hết các bài của ngày đó; ô ngày chuyển <b style="color:#15803d">xanh</b> khi làm xong.</p>' +
+      '<p class="muted small" style="margin-bottom:0">15 ngày học trong 3 tuần (thứ Hai → thứ Sáu). Bấm thẳng vào tên bài để làm; <b>tr.</b> = số trang trong sách ' + BOOK[b].name + '. Bấm tiêu đề ngày để xem cả ngày; ô ngày chuyển <b style="color:#15803d">xanh</b> khi làm xong.</p>' +
       '<div class="row" style="margin-top:10px"><button class="btn" id="lf">📚 Lý thuyết Unit ' + u + ' (từ vựng · cấu trúc · ngữ pháp)</button></div>';
     var nextDay = 0;
     for (var w = 0; w < 3; w++) {
-      h += '<div class="wk">Tuần ' + (w + 1) + '</div><div class="days">';
+      h += '<div class="wk">Tuần ' + (w + 1) + '</div><div class="days cards">';
       for (var i = 1; i <= 5; i++) {
         var di = w * 5 + i; if (di > U.days.length) break;
         var st = dayState(g, b, u, di, U), cls = st.n === st.tot ? 'done' : st.n ? 'part' : '';
         if (!nextDay && st.n < st.tot) { nextDay = di; cls += ' today'; }
-        h += '<button class="dy ' + cls + '" data-d="' + di + '"><b>Ngày ' + di + '</b>' + ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6'][i - 1] + '<br><span class="small">' + st.n + '/' + st.tot + ' bài</span></button>';
+        h += '<div class="dcard ' + cls + '"><button class="dhd" data-d="' + di + '"><b>Ngày ' + di + '</b><span class="muted">' + ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6'][i - 1] + '</span><span class="small">' + st.n + '/' + st.tot + '</span></button>';
+        (U.days[di - 1] || []).forEach(function (it, j) {
+          var E = U.P[it[0]].ex[it[1]], r = rec(exKey(g + b + u, it[0], E.n)), p = pgOf(g, b, u, it[0], E.n);
+          h += '<button class="dit" data-d="' + di + '" data-i="' + j + '" title="' + esc(pName(U, it[0])) + ' – Exercise ' + E.n + '"><span>' + (r ? (r.open || r.best >= PASS ? '✅' : '🔁') : pName(U, it[0]).split(' ')[0]) + '</span><span class="t">' + pShort(U, it[0]) + ' · <span style="white-space:nowrap">Ex ' + E.n + '</span></span>' + (p ? '<span class="pg">tr. ' + p + '</span>' : '') + '</button>';
+        });
+        h += '</div>';
       }
       h += '</div>';
     }
     tb.innerHTML = h + '</div>';
     $('#bk').onclick = function () { view.u = null; renderHome(); };
     $('#lf').onclick = function () { renderTheory(g, b, u, U); };
-    $$('.dy').forEach(function (x) { x.onclick = function () { view.d = +x.dataset.d; renderHome(); }; });
+    $$('.dhd').forEach(function (x) { x.onclick = function () { view.d = +x.dataset.d; renderHome(); }; });
+    $$('.dit').forEach(function (x) { x.onclick = function () { openEx(g, b, u, U, +x.dataset.d, +x.dataset.i, function () { renderHome(); }); }; });
   }, function () { tb.innerHTML = '<div class="card">Không tải được dữ liệu – kiểm tra mạng rồi tải lại trang.</div>'; });
 }
 function renderDay(g, b, u, U) {
@@ -227,7 +248,8 @@ function renderDay(g, b, u, U) {
   list.forEach(function (it, i) {
     var E = U.P[it[0]].ex[it[1]], r = rec(exKey(g + b + u, it[0], E.n));
     var nq = E.open ? 'Tự luận' : (E.ng + E.q.length) + ' câu';
-    h += '<button class="exb ' + (r ? (r.open || r.best >= PASS ? 'pass' : 'low') : '') + '" data-i="' + i + '"><span class="ic">' + (r ? (r.open || r.best >= PASS ? '✅' : '🔁') : '▶️') + '</span><span style="flex:1"><b>' + PART[it[0]] + ' – Exercise ' + E.n + '</b><span class="small muted">' + nq + (r ? ' · ' + (r.open ? 'đã nộp' : 'điểm cao nhất ' + r.best + '%') : '') + '</span></span></button>';
+    var pgn = pgOf(g, b, u, it[0], E.n);
+    h += '<button class="exb ' + (r ? (r.open || r.best >= PASS ? 'pass' : 'low') : '') + '" data-i="' + i + '"><span class="ic">' + (r ? (r.open || r.best >= PASS ? '✅' : '🔁') : '▶️') + '</span><span style="flex:1"><b>' + pName(U, it[0]) + ' – Exercise ' + E.n + (pgn ? ' <span style="color:#0f766e">· trang ' + pgn + '</span>' : '') + '</b><span class="small muted">' + nq + (r ? ' · ' + (r.open ? 'đã nộp' : 'điểm cao nhất ' + r.best + '%') : '') + '</span></span></button>';
   });
   h += '</div><div class="row" style="margin-top:12px">' + (di > 1 ? '<button class="btn ghost" id="pv">← Ngày ' + (di - 1) + '</button>' : '') + (di < U.days.length ? '<button class="btn ghost" id="nx">Ngày ' + (di + 1) + ' →</button>' : '') + '<button class="btn" id="lf">📚 Lý thuyết</button></div></div>';
   tb.innerHTML = h;
@@ -235,12 +257,11 @@ function renderDay(g, b, u, U) {
   if ($('#pv')) $('#pv').onclick = function () { view.d = di - 1; renderHome(); };
   if ($('#nx')) $('#nx').onclick = function () { view.d = di + 1; renderHome(); };
   $('#lf').onclick = function () { renderTheory(g, b, u, U); };
-  $$('.exb').forEach(function (x) {
-    x.onclick = function () {
-      var it = list[+x.dataset.i], E = U.P[it[0]].ex[it[1]];
-      startEx({ src: g + b + u, key: exKey(g + b + u, it[0], E.n), E: E, title: 'Lớp ' + g + ' ' + BOOK[b].short + ' · Unit ' + u + ' · Ngày ' + di + ' · ' + PART[it[0]].replace(/^\S+ /, '') + ' Ex ' + E.n, label: PART[it[0]] + ' – Exercise ' + E.n, back: function () { markProg(g, b, u, di, U); renderHome(); }, onDone: function () { markProg(g, b, u, di, U); } });
-    };
-  });
+  $$('.exb').forEach(function (x) { x.onclick = function () { openEx(g, b, u, U, di, +x.dataset.i); }; });
+}
+function openEx(g, b, u, U, di, i, back) {
+  var it = (U.days[di - 1] || [])[i], E = U.P[it[0]].ex[it[1]], p = pgOf(g, b, u, it[0], E.n);
+  startEx({ src: g + b + u, key: exKey(g + b + u, it[0], E.n), E: E, title: 'Lớp ' + g + ' ' + BOOK[b].short + ' · Unit ' + u + ' · Ngày ' + di + ' · ' + pShort(U, it[0]) + ' Ex ' + E.n + (p ? ' · trang ' + p : ''), label: pName(U, it[0]) + ' – Exercise ' + E.n + (p ? ' (trang ' + p + ')' : ''), back: function () { markProg(g, b, u, di, U); (back || renderHome)(); }, onDone: function () { markProg(g, b, u, di, U); } });
 }
 function renderTheory(g, b, u, U) {
   var go = function (LF) {
@@ -347,7 +368,8 @@ function renderCD(t, c) {
     tb.innerHTML = h + '</div>';
     $('#bk').onclick = function () { view.cd = null; renderHome(); };
     if ($('#th')) $('#th').onclick = function () { showTh(c, C); };
-    $$('.dy').forEach(function (x) { x.onclick = function () { view.d = +x.dataset.d; renderHome(); }; });
+    $$('.dhd').forEach(function (x) { x.onclick = function () { view.d = +x.dataset.d; renderHome(); }; });
+    $$('.dit').forEach(function (x) { x.onclick = function () { openEx(g, b, u, U, +x.dataset.d, +x.dataset.i, function () { renderHome(); }); }; });
   }, function () { tb.innerHTML = '<div class="card">Không tải được dữ liệu – kiểm tra mạng rồi tải lại trang.</div>'; });
 }
 function showTh(c, C) {

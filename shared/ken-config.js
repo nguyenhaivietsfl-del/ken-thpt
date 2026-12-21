@@ -2,6 +2,8 @@
    Dán link Web App của Apps Script "KEN Learning Tracker" vào giữa hai dấu nháy bên dưới. */
 /* Gợi ý tên giáo viên khi học viên đăng nhập (vẫn có thể gõ tên khác) */
 window.KEN_TEACHERS = ['Thầy Việt'];
+/* Máy chủ giải thích đáp án bằng AI (Apps Script "KEN Giải thích AI") – dán link …/exec vào đây */
+window.KEN_XP_URL = window.KEN_XP_URL || '';
 window.KEN_TRACK_URL = 'https://script.google.com/macros/s/AKfycbwSvwZlCAAX-jzfQi1T3S18JYqoJpKCWSIbtofR8sdUM1_dNZVttEu3EOKJo_Xx5BGQtw/exec';
 
 /* ===== Danh sách trường – lớp gợi ý khi đăng nhập (dùng chung mọi web KEN) ===== */
